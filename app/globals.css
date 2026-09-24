@@ -2,7 +2,74 @@
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: #171717;
+  background: var(--background);
+  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* IEHT Suite: Scheduler design, accessible charcoal / white / red palette. */
+:root, .dark, .light, [data-theme='dark'], [data-theme='light'] {
+  color-scheme: dark;
+  --background: #262626;
+  --foreground: #ffffff;
+  --card: #303030;
+  --card-foreground: #ffffff;
+  --popover: #303030;
+  --popover-foreground: #ffffff;
+  --primary: #ff8585;
+  --primary-foreground: #262626;
+  --secondary: #3b3b3b;
+  --secondary-foreground: #ffffff;
+  --muted: #3b3b3b;
+  --muted-foreground: #d4d4d4;
+  --accent: #3b3b3b;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8585;
+  --destructive-foreground: #262626;
+  --success: #ffffff;
+  --success-foreground: #262626;
+  --warning: #ff8585;
+  --warning-foreground: #262626;
+  --border: #858585;
+  --input: #858585;
+  --ring: #ffffff;
+  --chart-1: #ff8585;
+  --chart-2: #ffffff;
+  --chart-3: #d4d4d4;
+  --chart-4: #a3a3a3;
+  --chart-5: #e54848;
+  --sidebar: #303030;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff8585;
+  --sidebar-primary-foreground: #262626;
+  --sidebar-accent: #3b3b3b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #858585;
+  --sidebar-ring: #ffffff;
+  --radius: 0.5rem;
+  --suite-action: #b91c1c;
+  --suite-action-hover: #991b1b;
+  --suite-red: #ff8585;
+}
+
+/* Keep keyboard focus visible, including on red actions and scrollable regions. */
+:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 3px !important; box-shadow: 0 0 0 6px #262626; }
+::selection { background: #ff8585; color: #262626; }
+input::placeholder, textarea::placeholder { color: #d4d4d4; opacity: 1; }
+button, [role='button'], input, select, summary { scroll-margin: 1rem; }
+button, [role='button'] { min-width: 24px; min-height: 24px; }
+body { font-family: var(--font-suite, 'Nunito'), 'Nunito', system-ui, sans-serif; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) { :focus-visible { outline: 3px solid Highlight !important; } }
+
+@theme inline {
+  --color-action: var(--suite-action);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
 }

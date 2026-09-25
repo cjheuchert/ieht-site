@@ -73,3 +73,6 @@ body { font-family: var(--font-suite, 'Nunito'), 'Nunito', system-ui, sans-serif
   --color-card: var(--card);
   --color-border: var(--border);
 }
+
+/* Original Inside Edge wordmark, matching Scheduler's header. */
+.suite-logo { display: block; width: auto; height: 43px; max-width: 100%; object-fit: contain; flex-shrink: 0; }

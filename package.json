@@ -15,9 +15,10 @@
   },
   "dependencies": {
     "next": "16.3.3",
+    "postgres": "3.4.9",
     "react": "^19",
     "react-dom": "^19",
-    "postgres": "3.4.9"
+    "server-only": "0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

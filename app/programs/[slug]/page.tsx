@@ -10,7 +10,18 @@ export async function generateMetadata({
   const { slug } = await params,
     d = await content(),
     p = d.programs.find((p) => p.slug === slug);
-  return { title: p?.name || "Program not found", description: p?.summary };
+  const marketing = d.documents.find(
+    (doc) => doc.kind === "page" && doc.slug === slug,
+  );
+  return {
+    title:
+      marketing?.seo_title ||
+      marketing?.title ||
+      p?.name ||
+      "Program not found",
+    description:
+      marketing?.seo_description || marketing?.description || p?.summary,
+  };
 }
 export default async function Program({
   params,
@@ -32,8 +43,8 @@ export default async function Program({
           ← All programs
         </Link>
         <p className="kicker">{program.category}</p>
-        <h1>{program.name}</h1>
-        <p>{program.summary}</p>
+        <h1>{marketing?.title || program.name}</h1>
+        <p>{marketing?.description || program.summary}</p>
       </header>
       {marketing && (
         <Blocks blocks={marketing.blocks} programs={data.programs} />

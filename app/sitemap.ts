@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { content } from "@/lib/data";
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await content(),
     root = "https://www.insideedgehockey.com";
@@ -11,7 +11,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: root + "/blog" },
     ...d.programs.map((p) => ({ url: root + "/programs/" + p.slug })),
     ...d.documents
-      .filter((p) => p.slug !== "home")
+      .filter(
+        (p) =>
+          p.slug !== "home" &&
+          !(
+            p.kind === "page" &&
+            d.programs.some((program) => program.slug === p.slug)
+          ),
+      )
       .map((p) => ({
         url:
           root +

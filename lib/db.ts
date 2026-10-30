@@ -19,7 +19,7 @@ export async function asUser<T>(
     await tx`set local role authenticated`;
     return work(tx);
   });
-  return JSON.parse(JSON.stringify(value)) as T;
+  return value === undefined ? (value as T) : JSON.parse(JSON.stringify(value)) as T;
 }
 export async function asWebsite<T>(
   work: (tx: postgres.TransactionSql) => Promise<T>,
@@ -28,5 +28,5 @@ export async function asWebsite<T>(
     await tx`set local role ieht_website`;
     return work(tx);
   });
-  return JSON.parse(JSON.stringify(value)) as T;
+  return value === undefined ? (value as T) : JSON.parse(JSON.stringify(value)) as T;
 }

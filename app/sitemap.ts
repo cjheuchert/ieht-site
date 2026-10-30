@@ -1,0 +1,27 @@
+import type { MetadataRoute } from "next";
+import { content } from "@/lib/data";
+export const dynamic = 'force-dynamic';
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const d = await content(),
+    root = "https://www.insideedgehockey.com";
+  return [
+    { url: root },
+    { url: root + "/programs" },
+    { url: root + "/coaches" },
+    { url: root + "/blog" },
+    ...d.programs.map((p) => ({ url: root + "/programs/" + p.slug })),
+    ...d.documents
+      .filter((p) => p.slug !== "home")
+      .map((p) => ({
+        url:
+          root +
+          (p.kind === "post"
+            ? "/blog/"
+            : p.kind === "coach"
+              ? "/coaches/"
+              : "/") +
+          p.slug,
+        lastModified: p.published_at,
+      })),
+  ];
+}

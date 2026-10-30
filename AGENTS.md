@@ -3,7 +3,7 @@
 ## Scope
 
 Public IEHT website.
-Public site content belongs in a dedicated site_* schema managed through SiteGovern; the exact schema is not configured yet. Do not add an admin or login system.
+Public content belongs in site_ieht and is managed through SiteGovern. Read only published views under the ieht_website database role. This public site is not an Apps Hub application. Do not add an admin or login system.
 
 This directory is an independent Git repository and Vercel project. Run commands here, never initialize Git in the parent IEHT Apps Suite folder. Read the parent AGENTS.md when working in the suite workspace.
 
@@ -11,7 +11,7 @@ This directory is an independent Git repository and Vercel project. Run commands
 
 - Authentication is owned exclusively by ieht-apps-hub. Other apps must integrate with central identity rather than implementing separate login systems.
 - The identity schema is the source of truth for users, app access, memberships, roles, and permissions. Enforce authorization server-side for every protected page, action, and API.
-- Never use public for new application-owned data unless explicitly required. Do not invent or migrate a schema during scaffold work.
+- Never use public for new application-owned data unless explicitly required. Apply reviewed versioned migrations only within this application’s schema ownership.
 - Inspect both repositories before changing an integration and verify all modified projects.
 - Keep secrets in environment configuration, never committed files or NEXT_PUBLIC_ variables. Commit only placeholder .env.example values.
 
@@ -23,6 +23,16 @@ This directory is an independent Git repository and Vercel project. Run commands
 - Keep pnpm-lock.yaml committed. Keep node_modules, .next, .vercel, and environment secrets ignored.
 - Link only this directory to its matching Vercel project; verify the Git remote and Vercel project before deployment.
 
-## Scaffold boundary
+## Current implementation
 
-Only a minimal root page is implemented. Do not describe authentication, database access, or product workflows as configured. Add dependencies and directories only when a feature needs them.
+Inspect the active source and migrations. Keep content and operational data ownership separate. Never claim a deployed or authenticated workflow is verified based only on a local build.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

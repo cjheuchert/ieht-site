@@ -1,24 +1,26 @@
-# IEHT
+# Inside Edge public website
 
-Public IEHT website.
+Next.js App Router, React, strict TypeScript, Tailwind CSS, and pnpm. Run commands from this repository.
 
-Public site content belongs in a dedicated site_* schema managed through SiteGovern; the exact schema is not configured yet. Do not add an admin or login system.
+## Ownership
 
-## Local development
+Public website, outside Apps Hub. SiteGovern owns editorial content and media; Registrations owns programs, offerings, sessions, and enrolments. No staff login or CMS is implemented here.
 
-Use Node.js 22 or newer and pnpm 12.3.4.
+Database schemas: site_ieht (published views only). Server-only POSTGRES_URL is required. Internal apps also require NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY; SiteGovern uploads require SUPABASE_SERVICE_ROLE_KEY. See .env.example.
 
-```sh
+## Development
+
 pnpm install --frozen-lockfile
 pnpm dev
+pnpm test
 pnpm typecheck
 pnpm build
-```
-
-The starter requires no environment variables. It contains a root layout, stylesheet, and home page; authentication, persistence, and product workflows are not implemented.
 
 ## Deployment
 
-Vercel project: [ieht-site](https://vercel.com/cjheuchertoperations/ieht-site). GitHub: [cjheuchert/ieht-site](https://github.com/cjheuchert/ieht-site).
+GitHub: https://github.com/cjheuchert/ieht-site
+Vercel project: ieht-site
+Custom domain: www.insideedgehockey.com
+Apex insideedgehockey.com redirects to www after the replacement website is approved for launch. Leave the existing public domain serving the legacy website during preview review.
 
-This project has its own private GitHub repository, cjheuchert/ieht-site. Use the Next.js preset in Vercel with this repository root as the root directory. Local linkage lives in ignored .vercel/project.json. Central authentication belongs to ieht-apps-hub; do not create separate login systems here.
+Middleware uses Next.js proxy.ts. Staff authorization is also enforced in every protected page, server action, and API; proxy is not the sole authorization boundary.

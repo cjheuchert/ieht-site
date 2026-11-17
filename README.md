@@ -20,7 +20,8 @@ pnpm build
 
 GitHub: https://github.com/cjheuchert/ieht-site
 Vercel project: ieht-site
-Custom domain: www.insideedgehockey.com
-Apex insideedgehockey.com redirects to www after the replacement website is approved for launch. Leave the existing public domain serving the legacy website during preview review.
+Staging custom domain: site.insideedgehockey.com. Add this domain to the ieht-site Vercel project and use the DNS record Vercel provides.
+
+The staging pages use noindex while the existing website serves insideedgehockey.com and www.insideedgehockey.com. At cutover, update the public origin and review indexing and domain redirects.
 
 Middleware uses Next.js proxy.ts. Staff authorization is also enforced in every protected page, server action, and API; proxy is not the sole authorization boundary.

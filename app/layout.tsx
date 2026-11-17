@@ -1,10 +1,25 @@
-import { Nunito } from "next/font/google";
+import { Montserrat, Open_Sans, Roboto } from "next/font/google";
+import { siteOrigin } from "@/lib/site-origin";
 import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import { content } from "@/lib/data";
 
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-suite" });
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  weight: "variable",
+});
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  variable: "--font-open-sans",
+  weight: "variable",
+});
+const roboto = Roboto({
+  subsets: ["latin"],
+  variable: "--font-roboto",
+  weight: "variable",
+});
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -13,7 +28,8 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
     apple: "/favicon.png",
   },
-  metadataBase: new URL("https://www.insideedgehockey.com"),
+  metadataBase: siteOrigin,
+  robots: { index: false, follow: true },
   title: {
     default: "Inside Edge Hockey | Your hockey family since 2003",
     template: "%s | Inside Edge Hockey",
@@ -38,7 +54,9 @@ export default async function RootLayout({
       ];
   return (
     <html lang="en">
-      <body className={nunito.variable}>
+      <body
+        className={`${montserrat.variable} ${openSans.variable} ${roboto.variable}`}
+      >
         <a className="skip-link" href="#main">
           Skip to content
         </a>

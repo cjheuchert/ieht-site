@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { content } from "@/lib/data";
+import { siteOrigin } from "@/lib/site-origin";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const d = await content(),
-    root = "https://www.insideedgehockey.com";
+    root = siteOrigin.origin;
   return [
     { url: root },
     { url: root + "/programs" },

@@ -1,0 +1,11 @@
+/* Inside Edge palette. Keep identical across the independently deployed apps. */
+:root {
+  --color-ink: #171719;
+  --color-red: #C62835;
+  --color-red-hover: #A91F2B;
+  --color-page: #F3F4F5;
+  --color-surface: #FFFFFF;
+  --color-border: #D5D7DA;
+  --color-text-muted: #687078;
+  --color-success: #347A58;
+}

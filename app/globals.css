@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./palette.css";
 
 body {
   margin: 0;
@@ -7,7 +8,7 @@ body {
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --color-white-smoke-300: #858686;
   --color-white-smoke-400: #cfcfcf;
   --color-white-smoke-500: #f0f0f0;
@@ -22,13 +23,13 @@ body {
   --color-midnight-blue: #003366;
   --color-black: #000000;
   --color-black-1: #161616;
-  --background: var(--color-dark-gray-1);
-  --foreground: var(--color-white-smoke-600);
-  --card: var(--color-dark-gray-2);
-  --primary: var(--color-dark-red);
-  --muted-foreground: var(--color-white-smoke-400);
-  --border: var(--color-white-smoke-300);
-  --suite-action: var(--color-dark-red);
+  --background: var(--color-page);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --primary: var(--color-red);
+  --muted-foreground: var(--color-text-muted);
+  --border: var(--color-border);
+  --suite-action: var(--color-red);
 
   --text-8: 8px;
   --text-10: 10px;
@@ -818,14 +819,6 @@ h2 {
 /* Inside Edge design tokens — community-focused public website. */
 :root {
   color-scheme: light;
-  --color-ink: #171719;
-  --color-red: #c62835;
-  --color-red-hover: #a91f2b;
-  --color-page: #f3f4f5;
-  --color-surface: #ffffff;
-  --color-border: #d5d7da;
-  --color-text-muted: #687078;
-  --color-success: #347a58;
   --background: var(--color-page);
   --foreground: var(--color-ink);
   --card: var(--color-surface);

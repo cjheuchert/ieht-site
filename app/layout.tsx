@@ -1,25 +1,13 @@
-import { Montserrat, Open_Sans, Roboto } from "next/font/google";
+import { Barlow_Condensed, Inter } from "next/font/google";
 import { siteOrigin } from "@/lib/site-origin";
 import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import { content } from "@/lib/data";
+import { PhotoBackground } from "@/components/photo-background";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  weight: "variable",
-});
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  variable: "--font-open-sans",
-  weight: "variable",
-});
-const roboto = Roboto({
-  subsets: ["latin"],
-  variable: "--font-roboto",
-  weight: "variable",
-});
+const heading = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-heading' });
+const body = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -55,14 +43,19 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${montserrat.variable} ${openSans.variable} ${roboto.variable}`}
+        className={`${heading.variable} ${body.variable}`}
       >
+        <PhotoBackground images={[
+          data.documents.find(document => document.slug === "home")?.blocks.find(block => block.type === "hero")?.url || "/images/on-ice.jpg",
+          "/images/training-background.jpg",
+          "/images/hockey-background.jpg",
+        ]} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
         <div className="announcement">
           {branding.announcement}{" "}
-          <Link href="/programs">{branding.announcement_label} →</Link>
+          <Link className="btn" href="/programs">{branding.announcement_label}</Link>
         </div>
         <header className="site-header">
           <Link className="brand" href="/" aria-label="Inside Edge Hockey home">
@@ -81,10 +74,10 @@ export default async function RootLayout({
             ))}
           </nav>
           <a
-            className="player-login"
+            className="btn player-login"
             href="https://register.insideedgehockey.com"
           >
-            Player login ↗
+            Player login
           </a>
           <details className="mobile-nav">
             <summary>Menu</summary>
@@ -102,7 +95,7 @@ export default async function RootLayout({
           <p className="kicker">{branding.banner_kicker}</p>
           <h2>{branding.banner_title}</h2>
           <Link className="btn light" href="/programs">
-            {branding.banner_label} ↗
+            {branding.banner_label}
           </Link>
         </section>
         <footer className="site-footer">

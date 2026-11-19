@@ -39,8 +39,8 @@ export default async function Program({
   return (
     <div className="page-shell">
       <header className="page-heading">
-        <Link className="text-link" href="/programs">
-          ← All programs
+        <Link className="btn" href="/programs">
+          All programs
         </Link>
         <p className="kicker">{program.category}</p>
         <h1>{marketing?.title || program.name}</h1>
@@ -58,7 +58,7 @@ export default async function Program({
               Contact us for upcoming dates and help choosing the right level.
             </p>
             <Link className="btn" href="/contact">
-              Ask about this program ↗
+              Ask about this program
             </Link>
           </div>
         )}
@@ -133,15 +133,15 @@ export default async function Program({
               )}
               {state === "Register" && o.registration_url ? (
                 <a className="btn" href={o.registration_url}>
-                  Register now ↗
+                  Register now
                 </a>
               ) : state === "Full" ? (
-                <Link className="text-link" href="/contact">
-                  Ask about the waitlist →
+                <Link className="btn" href="/contact">
+                  Ask about the waitlist
                 </Link>
               ) : state === "Contact to register" ? (
                 <Link className="btn" href="/contact">
-                  Contact to register ↗
+                  Contact to register
                 </Link>
               ) : null}
             </article>

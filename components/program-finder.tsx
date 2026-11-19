@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ProgramCard } from "./program-card";
 import type { Program, Offering } from "@/lib/data";
 export function ProgramFinder({
   programs,
@@ -110,21 +111,7 @@ export function ProgramFinder({
         {matches.length} program{matches.length === 1 ? "" : "s"} found
       </p>
       <div className="program-grid">
-        {matches.map((p, i) => (
-          <Link
-            className="program-card"
-            href={"/programs/" + p.slug}
-            key={p.id}
-          >
-            <span className="program-number">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="kicker">{p.category}</span>
-            <h2>{p.name}</h2>
-            <p>{p.summary}</p>
-            <span className="card-link">Explore program ↗</span>
-          </Link>
-        ))}
+        {matches.map(program => <ProgramCard key={program.id} program={program} offerings={offerings}/>)}
       </div>
       {!matches.length && (
         <div className="empty">
@@ -134,7 +121,7 @@ export function ProgramFinder({
             contact our team for help.
           </p>
           <Link href="/contact" className="btn">
-            Talk to Inside Edge ↗
+            Talk to Inside Edge
           </Link>
         </div>
       )}

@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1>That page is off the ice.</h1>
       <p>Let’s get you back to your next program.</p>
       <Link className="btn" href="/programs">
-        Explore programs ↗
+        Explore programs
       </Link>
     </div>
   );

@@ -1,30 +1,17 @@
 import Link from "next/link";
-import type { Block, Program } from "@/lib/data";
-export function ProgramCards({ programs }: { programs: Program[] }) {
-  return (
-    <div className="program-grid">
-      {programs.map((p, i) => (
-        <Link className="program-card" href={"/programs/" + p.slug} key={p.id}>
-          <span className="program-number">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="kicker">{p.category}</span>
-          <h3>{p.name}</h3>
-          <p>{p.summary}</p>
-          <span className="card-link">
-            Explore program <span aria-hidden>↗</span>
-          </span>
-        </Link>
-      ))}
-    </div>
-  );
+import { ProgramCard } from "./program-card";
+import type { Block, Program, Offering } from "@/lib/data";
+export function ProgramCards({ programs, offerings = [] }: { programs: Program[]; offerings?: Offering[] }) {
+  return <div className="program-grid">{programs.map(program => <ProgramCard key={program.id} program={program} offerings={offerings}/>)}</div>;
 }
 export function Blocks({
   blocks,
   programs,
+  offerings = [],
 }: {
   blocks: Block[];
   programs: Program[];
+  offerings?: Offering[];
 }) {
   return (
     <>
@@ -38,25 +25,15 @@ export function Blocks({
                 <p>{b.body}</p>
                 <div className="hero-actions">
                   <Link className="btn" href="/programs">
-                    Find your program <span aria-hidden>↗</span>
+                    Find a program
                   </Link>
-                  <Link className="text-link" href="/about">
-                    Get to know Inside Edge →
+                  <Link className="btn" href="/about">
+                    About Inside Edge
                   </Link>
                 </div>
                 <div className="hero-footnote">
-                  <span className="status-dot" /> Building confidence. On and
-                  off the ice.
+                  Your hockey family since 2003 · Vancouver & Lower Mainland
                 </div>
-              </div>
-              <div className="hero-photo">
-                <img
-                  src={b.url || "/images/on-ice.jpg"}
-                  alt={b.alt || "Inside Edge hockey training on the ice"}
-                />
-                <span className="photo-caption">
-                  YOUR HOCKEY FAMILY. SINCE 2003.
-                </span>
               </div>
             </section>
           );
@@ -77,7 +54,7 @@ export function Blocks({
           return (
             <div className="content-section" key={i}>
               <a className="btn" href={b.url}>
-                {b.label} ↗
+                {b.label}
               </a>
             </div>
           );
@@ -86,14 +63,14 @@ export function Blocks({
             <section className="content-section" key={i}>
               <div className="section-heading">
                 <div>
-                  <p className="kicker">Make your next move</p>
                   <h2>{b.heading || "A program for your player."}</h2>
                 </div>
-                <Link href="/programs" className="text-link">
-                  View all programs →
+                <Link href="/programs" className="btn">
+                  View all programs
                 </Link>
               </div>
               <ProgramCards
+                offerings={offerings}
                 programs={
                   b.programId
                     ? programs.filter((p) => p.id === b.programId)

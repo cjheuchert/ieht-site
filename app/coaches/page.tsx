@@ -35,7 +35,7 @@ export default async function Coaches() {
               )}
               <h2>{d.title}</h2>
               <p>{d.description}</p>
-              <span className="card-link">Meet {d.title.split(" ")[0]} ↗</span>
+              <span className="btn card-action">Meet {d.title.split(" ")[0]}</span>
             </Link>
           ))}
       </div>

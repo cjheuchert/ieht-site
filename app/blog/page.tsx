@@ -23,7 +23,7 @@ export default async function Blog() {
             </p>
             <h2>{d.title}</h2>
             <p>{d.description}</p>
-            <span className="card-link">Read story ↗</span>
+            <span className="btn card-action">Read story</span>
           </Link>
         ))}
       </div>

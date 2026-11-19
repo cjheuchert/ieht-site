@@ -8,7 +8,7 @@ export default async function Home() {
   return (
     <>
       {home ? (
-        <Blocks blocks={home.blocks} programs={data.programs} />
+        <Blocks blocks={home.blocks} programs={data.programs} offerings={data.offerings} />
       ) : (
         <div className="page-heading">
           <p className="kicker">Inside Edge Hockey Training</p>
@@ -22,7 +22,7 @@ export default async function Home() {
             hockey program.
           </p>
           <a href="mailto:info@insideedgehockey.com" className="btn">
-            Talk to Inside Edge ↗
+            Talk to Inside Edge
           </a>
         </div>
       )}

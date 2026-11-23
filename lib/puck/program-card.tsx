@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Program, Offering } from "@/lib/data";
+import type { Program, Offering } from "./runtime";
 
 export function ProgramCard({ program, offerings = [] }: {
   program: Program;

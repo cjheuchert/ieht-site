@@ -1,0 +1,226 @@
+/* Shared editor/public design contract. No user-supplied CSS or HTML. */
+.puck-page {
+  color: var(--color-ink, #171719);
+  background: var(--color-page, #f3f4f5);
+  font-family: var(--font-body, Arial, sans-serif);
+  line-height: 1.6;
+  padding: var(--design-spacing, 32px);
+  overflow-wrap: anywhere;
+}
+.puck-page :is(h1, h2, h3, h4) {
+  font-family: var(--font-heading, Arial, sans-serif);
+  color: var(--color-ink);
+  line-height: 1.15;
+  margin-block: 0.6em;
+}
+.puck-page h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+.puck-page h2 {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+.puck-page h3 {
+  font-size: 1.4rem;
+}
+.puck-page p {
+  margin-block: 1em;
+}
+.puck-page img {
+  max-width: 100%;
+}
+.puck-page > * + * {
+  margin-top: var(--design-spacing, 32px);
+}
+.puck-button,
+.puck-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  background: color-mix(
+    in srgb,
+    var(--color-red, #c62835) var(--button-fill, 100%),
+    transparent
+  );
+  color: color-mix(
+    in srgb,
+    #ffffff var(--button-fill, 100%),
+    var(--color-red, #c62835)
+  );
+  border: 2px solid var(--color-red, #c62835);
+  border-radius: var(--design-radius, 8px);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.puck-page :is(.offering, .registration-card, .empty, .program-card) {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--design-radius, 8px);
+}
+.puck-page .content-section {
+  padding-block: var(--design-spacing, 32px);
+}
+.puck-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+}
+.puck-grid > * {
+  min-width: 0;
+}
+.puck-image {
+  width: 100%;
+  border-radius: var(--design-radius, 8px);
+}
+.puck-hero {
+  display: grid;
+  gap: var(--design-spacing, 32px);
+  align-items: center;
+}
+.puck-hero img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: var(--design-radius, 8px);
+}
+.puck-programs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--design-spacing, 32px);
+}
+.puck-programs article {
+  padding: 24px;
+  background: var(--color-surface, white);
+  border-radius: var(--design-radius, 8px);
+}
+@media (max-width: 640px) {
+  .puck-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .puck-page {
+    padding: min(var(--design-spacing, 32px), 20px);
+  }
+}
+/* Fixed operational components use the same styles inside PUCK and on each site. */
+.puck-page .page-shell {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0;
+}
+.puck-page .page-heading {
+  padding: var(--design-spacing, 32px) 0;
+}
+.puck-page .program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--design-spacing, 32px);
+}
+.puck-page .registration-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #ddd);
+}
+.puck-page .registration-card-banner {
+  display: block;
+  height: 180px;
+}
+.puck-page .registration-card-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.puck-page .registration-card-content {
+  position: relative;
+  padding: 24px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.puck-page .registration-card-logo {
+  width: 76px;
+  padding: 8px;
+  border-radius: var(--design-radius, 8px);
+  background: var(--color-ink);
+}
+.puck-page .registration-card-details {
+  list-style: none;
+  padding: 0;
+  font-size: 14px;
+}
+.puck-page .registration-card-details span {
+  margin-right: 8px;
+}
+.puck-page .finder {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 24px;
+  background: var(--color-surface, #fff);
+  border-radius: var(--design-radius, 8px);
+}
+.puck-page .finder label {
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  gap: 8px;
+}
+.puck-page .finder :is(input, select) {
+  padding: 10px;
+  min-width: 0;
+  width: 100%;
+  color: var(--color-ink);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-text-muted, #687078);
+  border-radius: var(--design-radius, 8px);
+  font: inherit;
+}
+.puck-page .offering {
+  padding: 24px;
+  margin-block: 24px;
+  border: 1px solid var(--color-border, #ddd);
+}
+.puck-page .offering-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.puck-page .offering-facts {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-block: 24px;
+}
+.puck-page .offering-facts dt {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.puck-page .offering-facts dd {
+  margin: 0;
+}
+.puck-page .offering-facts small {
+  display: block;
+}
+.puck-page .session-list {
+  padding: 16px;
+}
+.puck-page .session-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px;
+}
+.puck-page .pill {
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--design-radius, 8px);
+  padding: 6px 12px;
+}
+
+.puck-page {
+  font-size: 16px;
+}
+.puck-page .empty {
+  padding: 24px;
+}

@@ -1,3 +1,5 @@
+import { designStyle } from "@/lib/puck/config";
+import "@/lib/puck/design.css";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { siteOrigin } from "@/lib/site-origin";
 import type { Metadata } from "next";
@@ -43,7 +45,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${heading.variable} ${body.variable}`}
+        className={`${heading.variable} ${body.variable} public-site`}
+        style={designStyle(data.documents.find(d => d.kind === "page" && d.slug === "site-theme")?.puck_data.root.props)}
       >
         <a className="skip-link" href="#main">Skip to content</a>
         <div className="utility-bar">
@@ -62,7 +65,6 @@ export default async function RootLayout({
           </div>
         </header>
         {branding.announcement && <div className="announcement">{branding.announcement} <Link href="/programs">{branding.announcement_label || "Explore programs"}</Link></div>}
-        {process.env.NODE_ENV === "development" && process.env.IEHT_LOCAL_PREVIEW === "1" && !data.configured && <div className="preview-notice">Local design preview · Existing seed content · Live schedules and registration availability are not connected</div>}
         <main id="main">{children}</main>
         <section className="contact-banner">
           <p className="kicker">{branding.banner_kicker || "Need help choosing?"}</p>

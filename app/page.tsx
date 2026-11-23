@@ -1,21 +1,24 @@
 import Link from "next/link";
 import { content } from "@/lib/data";
-import { Blocks } from "@/components/blocks";
-import { ProgramFinder } from "@/components/program-finder";
+import { PuckPage } from "@/lib/puck/render";
+import { parsePage } from "@/lib/puck/model";
+import { ProgramFinder } from "@/lib/puck/program-finder";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const data = await content();
   const home = data.documents.find(d => d.kind === "page" && d.slug === "home");
-  const hero = home?.blocks.find(block => block.type === "hero");
-  const editorial = home?.blocks.filter(block => block.type !== "hero" && block.type !== "programs") || [];
+  const page = home ? parsePage(home.puck_data) : null;
+  const hero = page?.content.find(block => block.type === "Hero")?.props;
+  const editorial = page?.content.filter(block => block.type !== "Hero" && block.type !== "Programs") || [];
+  const heroText = (key: string, fallback: string) => typeof hero?.[key] === "string" && hero[key] ? hero[key] as string : fallback;
   return (
     <>
       <section className="home-hero">
         <div className="home-hero-copy">
           <p className="kicker">Inside Edge Hockey Training</p>
-          <h1>{hero?.heading || "Find your edge.\nBuild your game."}</h1>
-          <p>{hero?.body || "Hockey development for every stage. Find the right training, compare program details, and take your next step on the ice."}</p>
+          <h1>{heroText("heading", "Find your edge.\nBuild your game.")}</h1>
+          <p>{heroText("body", "Hockey development for every stage. Find the right training, compare program details, and take your next step on the ice.")}</p>
           <div className="hero-actions">
             <a className="btn" href="#program-directory">Find your program</a>
             <Link className="hero-secondary" href="/contact">Get help choosing</Link>
@@ -23,7 +26,7 @@ export default async function Home() {
           <p className="hero-caption">Learn to play / Skill development / Camps / Game play</p>
         </div>
         <div className="home-hero-image">
-          <img src={hero?.url || "/images/on-ice.jpg"} alt={hero?.alt || "Hockey training on the ice"} fetchPriority="high" />
+          <img src={heroText("url", "/images/on-ice.jpg")} alt={heroText("alt", "Hockey training on the ice")} fetchPriority="high" />
           <span>Development starts on the ice.</span>
         </div>
       </section>
@@ -40,7 +43,7 @@ export default async function Home() {
         </div>
         <ProgramFinder programs={data.programs} offerings={data.offerings} />
       </section>
-      {editorial.length > 0 && <div className="home-editorial"><Blocks blocks={editorial} programs={data.programs} offerings={data.offerings} /></div>}
+      {editorial.length > 0 && <div className="home-editorial"><PuckPage data={{ root: page?.root || { props: {} }, content: editorial }} programs={data.programs} /></div>}
     </>
   );
 }

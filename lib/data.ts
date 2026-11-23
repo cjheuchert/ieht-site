@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { asWebsite } from "./db";
+import previewContent from "./preview-content.json";
 export type Program = {
   id: string;
   slug: string;
@@ -55,13 +56,14 @@ export type Document = {
   published_at: string;
 };
 export const content = cache(async () => {
-  if (!process.env.POSTGRES_URL)
+  if (!process.env.POSTGRES_URL) {
+    const preview = process.env.NODE_ENV === "development" && process.env.IEHT_LOCAL_PREVIEW === "1";
     return {
       configured: false,
-      programs: [] as Program[],
+      programs: preview ? previewContent.programs as Program[] : [] as Program[],
       offerings: [] as Offering[],
       sessions: [] as Session[],
-      documents: [] as Document[],
+      documents: preview ? previewContent.documents as Document[] : [] as Document[],
       settings: null as null | {
         navigation: { label: string; url: string }[];
         footer: string;
@@ -70,6 +72,7 @@ export const content = cache(async () => {
         branding: Record<string, string>;
       },
     };
+  }
   const result = await asWebsite(async (tx) => ({
     programs: await tx<
       Program[]

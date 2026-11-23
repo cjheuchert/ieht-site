@@ -15,8 +15,8 @@ export default async function Programs({
   return (
     <div className="page-shell">
       <header className="page-heading">
-        <p className="kicker">A place for every player</p>
-        <h1>Find your edge.</h1>
+        <p className="kicker">Programs & registration</p>
+        <h1>Find your program</h1>
         <p>
           First strides or the next level. Find a program that fits your player
           and where they want to go.
@@ -25,6 +25,7 @@ export default async function Programs({
       <ProgramFinder
         programs={data.programs}
         offerings={data.offerings}
+        key={season}
         initialSeason={season}
       />
     </div>

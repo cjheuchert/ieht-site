@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Program, Offering } from "@/lib/data";
 
-export function ProgramCard({ program, offerings = [], banner }: {
+export function ProgramCard({ program, offerings = [] }: {
   program: Program;
   offerings?: Offering[];
   banner?: string;
@@ -11,23 +11,17 @@ export function ProgramCard({ program, offerings = [], banner }: {
   const seasons = [...new Set(available.map(offering => offering.season + " " + offering.year))];
   const destination = "/programs/" + program.slug;
   return (
-    <article className="program-card registration-card">
-      <Link href={destination} className="registration-card-banner" aria-label={program.name + " details"}>
-        <img src={banner || "/images/on-ice.jpg"} alt="" />
-      </Link>
-      <div className="registration-card-content">
-        <div className="registration-card-logo">
-          <img src="/images/ie-logo-inverted.png" alt="Inside Edge Hockey" />
-        </div>
-        <p className="registration-card-category">{program.category}</p>
+    <article className="program-card program-row">
+      <div className="program-overview">
+        <p className="kicker">{program.category}</p>
         <h3><Link href={destination}>{program.name}</Link></h3>
-        <p className="registration-card-summary">{program.summary}</p>
-        <ul className="registration-card-details">
-          <li><span aria-hidden="true">▦</span>{seasons.length ? seasons.join(" · ") : "Contact us for upcoming dates"}</li>
-          <li><span aria-hidden="true">⌖</span>{locations.length ? locations.join(" · ") : "Venue confirmed with program details"}</li>
-        </ul>
-        <Link className="btn registration-card-button" href={destination} aria-label={"Register Now — " + program.name}>Register Now</Link>
+        <p>{program.summary}</p>
       </div>
+      <dl className="program-meta">
+        <div><dt>Season</dt><dd>{seasons.length ? seasons.join(" · ") : "Dates to be announced"}</dd></div>
+        <div><dt>Location</dt><dd>{locations.length ? locations.join(" · ") : "Contact for details"}</dd></div>
+      </dl>
+      <Link className="btn btn-outline" href={destination} aria-label={"View program — " + program.name}>View program</Link>
     </article>
   );
 }

@@ -25,3 +25,11 @@ Staging custom domain: site.insideedgehockey.com. Add this domain to the ieht-si
 The staging pages use noindex while the existing website serves insideedgehockey.com and www.insideedgehockey.com. At cutover, update the public origin and review indexing and domain redirects.
 
 Middleware uses Next.js proxy.ts. Staff authorization is also enforced in every protected page, server action, and API; proxy is not the sole authorization boundary.
+
+## Local design preview
+
+With no database configured, run `IEHT_LOCAL_PREVIEW=1 pnpm dev` to preview the
+redesign using the existing program and editorial seed content. This mode is
+restricted to development and displays a notice. It never creates offerings,
+prices, dates, enrolments, or database records. The fixture is in
+`lib/preview-content.json`; configured environments always use published views.

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import { content } from "@/lib/data";
-import { PhotoBackground } from "@/components/photo-background";
+import { SiteNavigation } from "@/components/site-navigation";
 
 const heading = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-heading' });
 const body = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
@@ -45,57 +45,30 @@ export default async function RootLayout({
       <body
         className={`${heading.variable} ${body.variable}`}
       >
-        <PhotoBackground images={[
-          data.documents.find(document => document.slug === "home")?.blocks.find(block => block.type === "hero")?.url || "/images/on-ice.jpg",
-          "/images/training-background.jpg",
-          "/images/hockey-background.jpg",
-        ]} />
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <div className="announcement">
-          {branding.announcement}{" "}
-          <Link className="btn" href="/programs">{branding.announcement_label}</Link>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <div className="utility-bar">
+          <div className="utility-inner">
+            <span>Vancouver &amp; Lower Mainland <span className="utility-divider">/</span> Since 2003</span>
+            <a href="https://register.insideedgehockey.com">Player login</a>
+          </div>
         </div>
         <header className="site-header">
-          <Link className="brand" href="/" aria-label="Inside Edge Hockey home">
-            <img
-              src="/images/ie-logo-inverted.png"
-              alt="Inside Edge Hockey Training"
-              width="178"
-              height="77"
-            />
-          </Link>
-          <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.map((l) => (
-              <Link key={l.url} href={l.url}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          <a
-            className="btn player-login"
-            href="https://register.insideedgehockey.com"
-          >
-            Player login
-          </a>
-          <details className="mobile-nav">
-            <summary>Menu</summary>
-            <nav aria-label="Mobile navigation">
-              {navigation.map((l) => (
-                <Link key={l.url} href={l.url}>
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-          </details>
+          <div className="header-inner">
+            <Link className="brand" href="/" aria-label="Inside Edge Hockey home">
+              <img src="/images/ie-logo-inverted.png" alt="Inside Edge Hockey Training" width="178" height="77" />
+            </Link>
+            <SiteNavigation items={navigation} />
+            <Link className="btn header-cta" href="/programs">Find a program</Link>
+          </div>
         </header>
+        {branding.announcement && <div className="announcement">{branding.announcement} <Link href="/programs">{branding.announcement_label || "Explore programs"}</Link></div>}
+        {process.env.NODE_ENV === "development" && process.env.IEHT_LOCAL_PREVIEW === "1" && !data.configured && <div className="preview-notice">Local design preview · Existing seed content · Live schedules and registration availability are not connected</div>}
         <main id="main">{children}</main>
         <section className="contact-banner">
-          <p className="kicker">{branding.banner_kicker}</p>
-          <h2>{branding.banner_title}</h2>
-          <Link className="btn light" href="/programs">
-            {branding.banner_label}
+          <p className="kicker">{branding.banner_kicker || "Need help choosing?"}</p>
+          <h2>{branding.banner_title || "Find the right fit for your player."}</h2>
+          <Link className="btn light" href="/contact">
+            {"Contact our team"}
           </Link>
         </section>
         <footer className="site-footer">

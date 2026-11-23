@@ -22,7 +22,7 @@ export function ProgramFinder({
       programs.filter((p) => {
         if (
           search &&
-          !`${p.name} ${p.summary}`.toLowerCase().includes(search.toLowerCase())
+          !`${p.name} ${p.summary}`.toLowerCase().includes(search.trim().toLowerCase())
         )
           return false;
         if (category && p.category !== category) return false;
@@ -110,7 +110,7 @@ export function ProgramFinder({
       <p className="result-count" aria-live="polite">
         {matches.length} program{matches.length === 1 ? "" : "s"} found
       </p>
-      <div className="program-grid">
+      <div className="program-list">
         {matches.map(program => <ProgramCard key={program.id} program={program} offerings={offerings}/>)}
       </div>
       {!matches.length && (

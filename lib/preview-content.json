@@ -1,0 +1,312 @@
+{
+  "programs": [
+    {
+      "id": "pond-hockey",
+      "slug": "pond-hockey",
+      "name": "Pond Hockey",
+      "category": "Leagues & game play",
+      "summary": "Enjoy time playing the game in a coached hockey environment."
+    },
+    {
+      "id": "pat-quinn-classic",
+      "slug": "pat-quinn-classic",
+      "name": "Pat Quinn Classic",
+      "category": "Tournaments",
+      "summary": "Explore Inside Edge’s Pat Quinn Classic information and upcoming offerings."
+    },
+    {
+      "id": "adult-hockey-development",
+      "slug": "adult-hockey-development",
+      "name": "Legends Adult Hockey Development",
+      "category": "Adult development",
+      "summary": "Keep learning and enjoying the game with hockey development for adults."
+    },
+    {
+      "id": "semi-private-training",
+      "slug": "semi-private-training",
+      "name": "Semi-Private Training",
+      "category": "Small-group training",
+      "summary": "Explore small-group opportunities to work on your game."
+    },
+    {
+      "id": "girls-prospects",
+      "slug": "girls-prospects",
+      "name": "Girls Prospects Hockey",
+      "category": "Player development",
+      "summary": "Explore girls’ hockey development opportunities through Inside Edge."
+    },
+    {
+      "id": "christmas-3-on-3",
+      "slug": "christmas-3-on-3",
+      "name": "Christmas 3 on 3",
+      "category": "Leagues & game play",
+      "summary": "Make time for hockey over the winter break with 3 on 3 game play."
+    },
+    {
+      "id": "christmas-break-camps",
+      "slug": "christmas-break-camps",
+      "name": "Christmas Break Camps",
+      "category": "Camps",
+      "summary": "Keep your player active on the ice with winter-break training opportunities."
+    },
+    {
+      "id": "little-rascals",
+      "slug": "little-rascals",
+      "name": "Little Rascals",
+      "category": "Learn to play",
+      "summary": "A fun, supportive introduction to hockey. Build confidence with skating, puck skills, games, and players learning at a similar level."
+    },
+    {
+      "id": "power-skating",
+      "slug": "power-skating",
+      "name": "Power Skating & Edge Control",
+      "category": "Skating",
+      "summary": "Find more confidence on your edges. Develop balance, stride efficiency, acceleration, and the skating foundations that support your game."
+    },
+    {
+      "id": "dekes-and-dangles",
+      "slug": "dekes-and-dangles",
+      "name": "Dekes & Dangles",
+      "category": "Skill development",
+      "summary": "Get comfortable with the puck. Develop puck control, creativity, and the confidence to try something new."
+    },
+    {
+      "id": "battle-and-compete",
+      "slug": "battle-and-compete",
+      "name": "Battle & Compete",
+      "category": "Skill development",
+      "summary": "Bring your skills into game situations. Practise competing for the puck and making decisions under pressure."
+    },
+    {
+      "id": "defence-skills",
+      "slug": "defence-skills",
+      "name": "Defence Skills",
+      "category": "Position development",
+      "summary": "Work on the skating, puck skills, and decisions that help defenders play with confidence."
+    },
+    {
+      "id": "body-checking",
+      "slug": "body-checking",
+      "name": "Body Checking",
+      "category": "Skill development",
+      "summary": "Develop an understanding of body contact and checking technique in a coached training environment."
+    },
+    {
+      "id": "jr-steelers",
+      "slug": "jr-steelers",
+      "name": "Jr. Steelers",
+      "category": "Player development",
+      "summary": "Explore the Jr. Steelers development pathway and find the right next step for your player."
+    },
+    {
+      "id": "prospects",
+      "slug": "prospects",
+      "name": "Prospects",
+      "category": "Player development",
+      "summary": "Keep building your game with the Prospects development pathway."
+    },
+    {
+      "id": "4-on-4",
+      "slug": "4-on-4",
+      "name": "4 on 4 Hockey",
+      "category": "Leagues & game play",
+      "summary": "More room to move, more opportunities with the puck, and plenty of time playing the game."
+    },
+    {
+      "id": "elite-camps",
+      "slug": "elite-camps",
+      "name": "Elite Camps",
+      "category": "Camps",
+      "summary": "Focused training opportunities for players ready to keep developing their game."
+    }
+  ],
+  "documents": [
+    {
+      "kind": "page",
+      "slug": "home",
+      "title": "Your next chapter starts on the ice.",
+      "description": "Inside Edge Hockey Training",
+      "blocks": [
+        {
+          "type": "hero",
+          "heading": "Find your edge.\nLove the game.",
+          "body": "From first strides to the next level. Hockey development that builds skills, confidence, and a lifelong love for the game.",
+          "url": "/images/on-ice.jpg",
+          "alt": "Inside Edge hockey players and coaches on the ice"
+        },
+        {
+          "type": "programs",
+          "heading": "Every player has a next step."
+        },
+        {
+          "type": "text",
+          "heading": "More than a hockey school. Your hockey family.",
+          "body": "Inside Edge has been part of the Lower Mainland hockey community since 2003. We bring players together to learn, work hard, make friends, and enjoy their time on the ice.\n\nWherever your player is starting, we’ll help you find the right next step."
+        },
+        {
+          "type": "cta",
+          "label": "Meet the coaching team",
+          "url": "/coaches"
+        }
+      ],
+      "id": "home",
+      "seo_title": "Your next chapter starts on the ice.",
+      "seo_description": "Inside Edge Hockey Training",
+      "published_at": ""
+    },
+    {
+      "kind": "page",
+      "slug": "about",
+      "title": "Your hockey family. Since 2003.",
+      "description": "A place to build your game, grow your confidence, and feel part of a team.",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Room to learn. Reasons to smile.",
+          "body": "We believe development starts with a positive experience. Our programs help players practise new skills, find their confidence, and enjoy the game alongside other players.\n\nFrom learning to play to focused skill development, Inside Edge offers pathways for different stages of the hockey journey."
+        },
+        {
+          "type": "cta",
+          "label": "Find your program",
+          "url": "/programs"
+        }
+      ],
+      "id": "about",
+      "seo_title": "Your hockey family. Since 2003.",
+      "seo_description": "A place to build your game, grow your confidence, and feel part of a team.",
+      "published_at": ""
+    },
+    {
+      "kind": "page",
+      "slug": "contact",
+      "title": "Let’s talk hockey.",
+      "description": "Need help choosing a program or finding the right level? We’re here to help.",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Get in touch.",
+          "body": "Email: info@insideedgehockey.com\nPhone: 604-861-7741\nOffice: 2300 Rocket Way, Coquitlam, BC, V3K 6Z2\n\nProgram venues vary. Check the location listed on your offering before heading to the rink."
+        },
+        {
+          "type": "cta",
+          "label": "Explore programs",
+          "url": "/programs"
+        }
+      ],
+      "id": "contact",
+      "seo_title": "Let’s talk hockey.",
+      "seo_description": "Need help choosing a program or finding the right level? We’re here to help.",
+      "published_at": ""
+    },
+    {
+      "kind": "coach",
+      "slug": "courtenay-falk",
+      "title": "Courtenay Falk",
+      "description": "Power skating coach",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Meet Courtenay Falk",
+          "body": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs."
+        },
+        {
+          "type": "cta",
+          "label": "Explore programs",
+          "url": "/programs"
+        }
+      ],
+      "id": "courtenay-falk",
+      "seo_title": "Courtenay Falk",
+      "seo_description": "Power skating coach",
+      "published_at": ""
+    },
+    {
+      "kind": "coach",
+      "slug": "joe-saloustros",
+      "title": "Joe Saloustros",
+      "description": "Cofounder / Instructor",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Meet Joe Saloustros",
+          "body": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs."
+        },
+        {
+          "type": "cta",
+          "label": "Explore programs",
+          "url": "/programs"
+        }
+      ],
+      "id": "joe-saloustros",
+      "seo_title": "Joe Saloustros",
+      "seo_description": "Cofounder / Instructor",
+      "published_at": ""
+    },
+    {
+      "kind": "coach",
+      "slug": "kurt-dalphond",
+      "title": "Kurt Dalphond",
+      "description": "Cofounder / Instructor",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Meet Kurt Dalphond",
+          "body": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs."
+        },
+        {
+          "type": "cta",
+          "label": "Explore programs",
+          "url": "/programs"
+        }
+      ],
+      "id": "kurt-dalphond",
+      "seo_title": "Kurt Dalphond",
+      "seo_description": "Cofounder / Instructor",
+      "published_at": ""
+    },
+    {
+      "kind": "coach",
+      "slug": "mike-di-stefano",
+      "title": "Mike Di Stefano",
+      "description": "Inside Edge coaching team",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Meet Mike Di Stefano",
+          "body": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs."
+        },
+        {
+          "type": "cta",
+          "label": "Explore programs",
+          "url": "/programs"
+        }
+      ],
+      "id": "mike-di-stefano",
+      "seo_title": "Mike Di Stefano",
+      "seo_description": "Inside Edge coaching team",
+      "published_at": ""
+    },
+    {
+      "kind": "coach",
+      "slug": "ryan-bremner",
+      "title": "Ryan Bremner",
+      "description": "Owner / Instructor",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "Meet Ryan Bremner",
+          "body": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs."
+        },
+        {
+          "type": "cta",
+          "label": "Explore programs",
+          "url": "/programs"
+        }
+      ],
+      "id": "ryan-bremner",
+      "seo_title": "Ryan Bremner",
+      "seo_description": "Owner / Instructor",
+      "published_at": ""
+    }
+  ]
+}

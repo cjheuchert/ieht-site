@@ -16,11 +16,11 @@ export function ProgramTemplate({ program, offerings, sessions }: {
 }) {
   return (
     <>
+      <div className="program-back-bar"><Link className="btn" href="/programs">← All programs</Link></div>
       <div className="program-detail-banner">
         <img src="/images/on-ice.jpg" alt="Inside Edge hockey players on the ice" fetchPriority="high" />
       </div>
       <div className="page-shell program-detail">
-        <Link className="program-back" href="/programs">← All programs</Link>
         <header className="program-intro">
           <div><p className="kicker">{program.category}</p><h1>{program.name}</h1><p>{program.summary}</p></div>
           <a className="btn" href="#program-offerings">{offerings.length ? "View dates & register" : "Upcoming availability"}</a>

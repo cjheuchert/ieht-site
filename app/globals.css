@@ -245,3 +245,36 @@ a:has(.btn):hover { text-decoration:none; }
 .year-option:hover { border-color:var(--color-ink); }
 .year-option[aria-pressed="true"] { background:var(--color-ink); color:var(--color-on-dark); border-color:var(--color-ink); }
 .finder .other-birth-year { min-width:180px; }
+
+.program-detail-banner { height:clamp(220px,32vw,420px); background:var(--color-dark); }
+.program-detail-banner img { width:100%; height:100%; object-fit:cover; object-position:center 40%; }
+.program-back { display:inline-block; margin-bottom:var(--space-6); font-size:var(--type-ui); }
+.program-intro { display:flex; align-items:center; justify-content:space-between; gap:var(--space-8); padding-bottom:var(--space-8); border-bottom:1px solid var(--color-border); margin-bottom:var(--space-8); }
+.program-intro>div { max-width:760px; }
+.program-intro h1 { margin-bottom:var(--space-4); }
+.program-intro p:last-child { margin:0; color:var(--color-text-muted); }
+.program-intro>.btn { flex-shrink:0; }
+.program-offering { border:1px solid var(--color-border); border-radius:var(--radius-panel); overflow:hidden; margin-bottom:var(--space-6); }
+.program-offering>.offering-heading { padding:var(--space-5) var(--space-6); background:var(--color-page); border-bottom:1px solid var(--color-border); margin:0; }
+.program-offering-layout { display:grid; grid-template-columns:minmax(0,1fr) 290px; }
+.program-schedule { min-width:0; padding:var(--space-6); }
+.program-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-5); margin:0 0 var(--space-8); }
+.program-facts dt,.program-booking dt { color:var(--color-text-muted); font-size:var(--type-meta); margin-bottom:var(--space-1); }
+.program-facts dd,.program-booking dd { margin:0; font-size:var(--type-ui); font-weight:var(--weight-medium); }
+.program-schedule h4 { font-size:var(--type-h3); margin-bottom:var(--space-4); }
+.schedule-scroll { overflow-x:auto; }
+.program-session-table { width:100%; border-collapse:collapse; text-align:left; font-size:var(--type-ui); }
+.program-session-table th,.program-session-table td { padding:var(--space-3); border-bottom:1px solid var(--color-border); vertical-align:top; }
+.program-session-table thead { background:var(--color-page); }
+.program-session-table tbody th { font-weight:var(--weight-medium); white-space:nowrap; }
+.program-session-table td:last-child { text-transform:capitalize; }
+.schedule-empty { color:var(--color-text-muted); }
+.program-booking { padding:var(--space-6); border-left:1px solid var(--color-border); background:var(--color-page); }
+.program-booking .program-price { font-size:var(--type-h2); font-family:var(--font-heading); line-height:1.2; margin-bottom:var(--space-2); }
+.program-price small { font-family:var(--font-body); font-size:var(--type-meta); }
+.program-booking>p:not(.program-price) { font-size:var(--type-ui); }
+.program-booking dl { display:grid; gap:var(--space-4); margin:var(--space-6) 0; }
+.program-booking>.btn { width:100%; }
+.booking-help { display:block; margin-top:var(--space-4); font-size:var(--type-ui); text-align:center; }
+@media(max-width:900px) { .program-offering-layout { grid-template-columns:1fr; } .program-booking { border-left:0; border-top:1px solid var(--color-border); } .program-intro { align-items:start; flex-direction:column; } }
+@media(max-width:640px) { .program-schedule,.program-booking,.program-offering>.offering-heading { padding:var(--space-4); } .program-facts { grid-template-columns:1fr; } }

@@ -38,8 +38,6 @@ p { margin:0 0 16px; }
 .main-nav a[aria-current]::after { content:""; position:absolute; bottom:0; height:3px; background:white; left:0; right:0; }
 .header-cta { white-space:nowrap; }
 .menu-toggle,.main-nav .mobile-account { display:none; }
-.announcement { padding:10px 24px; background:var(--color-red); color:white; font-size:14px; text-align:center; }
-.announcement a { margin-left:12px; text-decoration:underline; }
 .preview-notice { background:#eef0f2; border-bottom:1px solid var(--color-border); color:#515961; padding:6px 20px; text-align:center; font-size:12px; }
 #main { min-height:45vh; }
 .home-hero { display:grid; grid-template-columns:1fr 1fr; max-width:1440px; margin:auto; background:#1b1d20; color:white; }

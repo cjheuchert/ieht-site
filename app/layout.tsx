@@ -64,7 +64,6 @@ export default async function RootLayout({
             <Link className="btn header-cta" href="/programs">Find a program</Link>
           </div>
         </header>
-        {branding.announcement && <div className="announcement">{branding.announcement} <Link href="/programs">{branding.announcement_label || "Explore programs"}</Link></div>}
         <main id="main">{children}</main>
         <section className="contact-banner">
           <p className="kicker">{branding.banner_kicker || "Need help choosing?"}</p>

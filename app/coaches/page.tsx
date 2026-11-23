@@ -26,16 +26,11 @@ export default async function Coaches() {
               className="program-card"
               key={d.id}
             >
-              {d.blocks.find((b) => b.type === "image") && (
-                <img
-                  className="coach-photo"
-                  src={d.blocks.find((b) => b.type === "image")?.url}
-                  alt={d.blocks.find((b) => b.type === "image")?.alt}
-                />
-              )}
               <h2>{d.title}</h2>
               <p>{d.description}</p>
-              <span className="btn card-action">Meet {d.title.split(" ")[0]}</span>
+              <span className="btn card-action">
+                Meet {d.title.split(" ")[0]}
+              </span>
             </Link>
           ))}
       </div>

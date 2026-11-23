@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { content } from "@/lib/data";
-import { Blocks } from "@/components/blocks";
+import { PuckPage } from "@/lib/puck/render";
 export async function generateMetadata({
   params,
 }: {
@@ -24,14 +24,5 @@ export default async function Post({
     data = await content(),
     d = data.documents.find((d) => d.kind === "post" && d.slug === slug);
   if (!d) notFound();
-  return (
-    <article className="page-shell">
-      <header className="page-heading">
-        <p className="kicker">From the rink</p>
-        <h1>{d.title}</h1>
-        <p>{d.description}</p>
-      </header>
-      <Blocks blocks={d.blocks} programs={data.programs} />
-    </article>
-  );
+  return <PuckPage data={d.puck_data} programs={data.programs} />;
 }

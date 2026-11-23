@@ -3,7 +3,7 @@
 ## Scope
 
 Public IEHT website.
-Public content belongs in site_ieht and is managed through SiteGovern. Read only published views under the ieht_website database role. This public site is not an Apps Hub application. Do not add an admin or login system.
+Public content belongs in site_ieht and is managed through PUCK Site Studio. Read only published views under the ieht_website database role. This public site is not an Apps Hub application. Do not add an admin or login system.
 
 This directory is an independent Git repository and Vercel project. Run commands here, never initialize Git in the parent IEHT Apps Suite folder. Read the parent AGENTS.md when working in the suite workspace.
 
@@ -13,7 +13,7 @@ This directory is an independent Git repository and Vercel project. Run commands
 - The identity schema is the source of truth for users, app access, memberships, roles, and permissions. Enforce authorization server-side for every protected page, action, and API.
 - Never use public for new application-owned data unless explicitly required. Apply reviewed versioned migrations only within this application’s schema ownership.
 - Inspect both repositories before changing an integration and verify all modified projects.
-- Keep secrets in environment configuration, never committed files or NEXT_PUBLIC_ variables. Commit only placeholder .env.example values.
+- Keep secrets in environment configuration, never committed files or NEXT*PUBLIC* variables. Commit only placeholder .env.example values.
 
 ## Development
 

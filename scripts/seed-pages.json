@@ -1,0 +1,454 @@
+[
+  {
+    "kind": "page",
+    "slug": "home",
+    "title": "Your next chapter starts on the ice.",
+    "description": "Inside Edge Hockey Training",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Hero",
+          "props": {
+            "id": "seed-0",
+            "heading": "Find your edge.\nLove the game.",
+            "body": "From first strides to the next level. Hockey development that builds skills, confidence, and a lifelong love for the game.",
+            "url": "/images/on-ice.jpg",
+            "alt": "Inside Edge hockey players and coaches on the ice",
+            "href": "/programs",
+            "label": "Find a program",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Programs",
+          "props": {
+            "id": "seed-1",
+            "heading": "Every player has a next step.",
+            "programId": ""
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-2-heading",
+            "text": "More than a hockey school. Your hockey family.",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-2",
+            "text": "Inside Edge has been part of the Lower Mainland hockey community since 2003. We bring players together to learn, work hard, make friends, and enjoy their time on the ice.\n\nWherever your player is starting, we’ll help you find the right next step.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-3",
+            "href": "/coaches",
+            "label": "Meet the coaching team",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "page",
+    "slug": "about",
+    "title": "Your hockey family. Since 2003.",
+    "description": "A place to build your game, grow your confidence, and feel part of a team.",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "page-title",
+            "text": "Your hockey family. Since 2003.",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "page-intro",
+            "text": "A place to build your game, grow your confidence, and feel part of a team.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-0-heading",
+            "text": "Room to learn. Reasons to smile.",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-0",
+            "text": "We believe development starts with a positive experience. Our programs help players practise new skills, find their confidence, and enjoy the game alongside other players.\n\nFrom learning to play to focused skill development, Inside Edge offers pathways for different stages of the hockey journey.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-1",
+            "href": "/programs",
+            "label": "Find your program",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "page",
+    "slug": "contact",
+    "title": "Let’s talk hockey.",
+    "description": "Need help choosing a program or finding the right level? We’re here to help.",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "page-title",
+            "text": "Let’s talk hockey.",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "page-intro",
+            "text": "Need help choosing a program or finding the right level? We’re here to help.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-0-heading",
+            "text": "Get in touch.",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-0",
+            "text": "Email: info@insideedgehockey.com\nPhone: 604-861-7741\nOffice: 2300 Rocket Way, Coquitlam, BC, V3K 6Z2\n\nProgram venues vary. Check the location listed on your offering before heading to the rink.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-1",
+            "href": "/programs",
+            "label": "Explore programs",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "coach",
+    "slug": "courtenay-falk",
+    "title": "Courtenay Falk",
+    "description": "Power skating coach",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "page-title",
+            "text": "Courtenay Falk",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "page-intro",
+            "text": "Power skating coach",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-0-heading",
+            "text": "Meet Courtenay Falk",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-0",
+            "text": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-1",
+            "href": "/programs",
+            "label": "Explore programs",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "coach",
+    "slug": "joe-saloustros",
+    "title": "Joe Saloustros",
+    "description": "Cofounder / Instructor",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "page-title",
+            "text": "Joe Saloustros",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "page-intro",
+            "text": "Cofounder / Instructor",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-0-heading",
+            "text": "Meet Joe Saloustros",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-0",
+            "text": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-1",
+            "href": "/programs",
+            "label": "Explore programs",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "coach",
+    "slug": "kurt-dalphond",
+    "title": "Kurt Dalphond",
+    "description": "Cofounder / Instructor",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "page-title",
+            "text": "Kurt Dalphond",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "page-intro",
+            "text": "Cofounder / Instructor",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-0-heading",
+            "text": "Meet Kurt Dalphond",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-0",
+            "text": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-1",
+            "href": "/programs",
+            "label": "Explore programs",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "coach",
+    "slug": "mike-di-stefano",
+    "title": "Mike Di Stefano",
+    "description": "Inside Edge coaching team",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "page-title",
+            "text": "Mike Di Stefano",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "page-intro",
+            "text": "Inside Edge coaching team",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-0-heading",
+            "text": "Meet Mike Di Stefano",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-0",
+            "text": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-1",
+            "href": "/programs",
+            "label": "Explore programs",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "coach",
+    "slug": "ryan-bremner",
+    "title": "Ryan Bremner",
+    "description": "Owner / Instructor",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "page-title",
+            "text": "Ryan Bremner",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "page-intro",
+            "text": "Owner / Instructor",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "seed-0-heading",
+            "text": "Meet Ryan Bremner",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "seed-0",
+            "text": "Part of the Inside Edge coaching team. Contact us to learn more about current coaching assignments and programs.",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "id": "seed-1",
+            "href": "/programs",
+            "label": "Explore programs",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  }
+]

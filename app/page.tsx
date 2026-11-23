@@ -1,5 +1,5 @@
 import { content } from "@/lib/data";
-import { Blocks } from "@/components/blocks";
+import { PuckPage } from "@/lib/puck/render";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
@@ -8,7 +8,7 @@ export default async function Home() {
   return (
     <>
       {home ? (
-        <Blocks blocks={home.blocks} programs={data.programs} offerings={data.offerings} />
+        <PuckPage data={home.puck_data} programs={data.programs} />
       ) : (
         <div className="page-heading">
           <p className="kicker">Inside Edge Hockey Training</p>

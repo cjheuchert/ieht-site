@@ -1003,3 +1003,26 @@ body { isolation:isolate; background:var(--color-ink); }
 @media(max-width:760px) {
   .section-heading>.btn { margin-top:16px; }
 }
+
+/* Site-wide PUCK design also applies to fixed navigation and footer controls. */
+body {
+  background: var(--color-page);
+}
+#main,
+.contact-banner {
+  border-radius: var(--design-radius, 8px);
+}
+.btn {
+  background: color-mix(
+    in srgb,
+    var(--color-red, #c62835) var(--button-fill, 100%),
+    transparent
+  );
+  color: color-mix(
+    in srgb,
+    #ffffff var(--button-fill, 100%),
+    var(--color-red, #c62835)
+  );
+  border: 2px solid var(--color-red);
+  border-radius: var(--design-radius, 8px);
+}

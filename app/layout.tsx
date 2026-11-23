@@ -1,4 +1,6 @@
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { defaultDesign } from "@/lib/puck/model";
+import { designStyle } from "@/lib/puck/config";
+import "@/lib/puck/design.css";
 import { siteOrigin } from "@/lib/site-origin";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -6,8 +8,6 @@ import Link from "next/link";
 import { content } from "@/lib/data";
 import { PhotoBackground } from "@/components/photo-background";
 
-const heading = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-heading' });
-const body = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -43,19 +43,28 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${heading.variable} ${body.variable}`}
+        style={designStyle({
+          ...defaultDesign,
+          ...data.documents.find(
+            (d) => d.kind === "page" && d.slug === "site-theme",
+          )?.puck_data.root.props,
+        })}
       >
-        <PhotoBackground images={[
-          data.documents.find(document => document.slug === "home")?.blocks.find(block => block.type === "hero")?.url || "/images/on-ice.jpg",
-          "/images/training-background.jpg",
-          "/images/hockey-background.jpg",
-        ]} />
+        <PhotoBackground
+          images={[
+            "/images/on-ice.jpg",
+            "/images/training-background.jpg",
+            "/images/hockey-background.jpg",
+          ]}
+        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
         <div className="announcement">
           {branding.announcement}{" "}
-          <Link className="btn" href="/programs">{branding.announcement_label}</Link>
+          <Link className="btn" href="/programs">
+            {branding.announcement_label}
+          </Link>
         </div>
         <header className="site-header">
           <Link className="brand" href="/" aria-label="Inside Edge Hockey home">

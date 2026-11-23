@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ProgramCard } from "./program-card";
-import type { Program, Offering } from "@/lib/data";
+import type { Program, Offering } from "./runtime";
 export function ProgramFinder({
   programs,
   offerings,
@@ -111,7 +111,13 @@ export function ProgramFinder({
         {matches.length} program{matches.length === 1 ? "" : "s"} found
       </p>
       <div className="program-grid">
-        {matches.map(program => <ProgramCard key={program.id} program={program} offerings={offerings}/>)}
+        {matches.map((program) => (
+          <ProgramCard
+            key={program.id}
+            program={program}
+            offerings={offerings}
+          />
+        ))}
       </div>
       {!matches.length && (
         <div className="empty">

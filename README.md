@@ -1,27 +1,22 @@
-# Inside Edge public website
+# Inside Edge Hockey
 
-Next.js App Router, React, strict TypeScript, Tailwind CSS, and pnpm. Run commands from this repository.
+Public Next.js site rendering published PUCK content from `site_ieht.published_documents` and `site_ieht.published_settings`. No staff login or admin system is included here. Content is edited in the PUCK Site Studio (`ieht-sitegovern`).
 
-## Ownership
+Required `/programs`, `/programs/[slug]`, and `/registrations` structures are maintained in code. Published `site-theme` design settings apply globally; each required page can override its colours, fonts, spacing, corners and button styles. Other pages have fully editable PUCK element trees. Program data and registration links are read from Registrations, never supplied by marketing content.
 
-Public website, outside Apps Hub. SiteGovern owns editorial content and media; Registrations owns programs, offerings, sessions, and enrolments. No staff login or CMS is implemented here.
+The shared contract lives in `lib/puck`, synchronized from the sibling `ieht-sitegovern` repository with `node scripts/sync-puck.mjs`. Do not independently change shared templates or schemas here. The same renderer is used for preview and public marketing content.
 
-Database schemas: site_ieht (published views only). Server-only POSTGRES_URL is required. Internal apps also require NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY; SiteGovern uploads require SUPABASE_SERVICE_ROLE_KEY. See .env.example.
+## Setup
 
-## Development
+Set server-only `POSTGRES_URL` (see `.env.example`). The connection must be able to assume `ieht_website`, which can read published projections but cannot read draft tables. Without a database connection, the site shows its preparation page and empty program directory.
 
+```sh
 pnpm install --frozen-lockfile
-pnpm dev
-pnpm test
 pnpm typecheck
 pnpm build
+pnpm dev
+```
 
-## Deployment
+Apply the PUCK migration in `ieht-sitegovern` and coordinate all four deployments before serving this build against existing content. See that repository's README for migration, site access and rollout details. Its database test validates the shared publishing contract; a local build does not verify the live player portal.
 
-GitHub: https://github.com/cjheuchert/ieht-site
-Vercel project: ieht-site
-Staging custom domain: site.insideedgehockey.com. Add this domain to the ieht-site Vercel project and use the DNS record Vercel provides.
-
-The staging pages use noindex while the existing website serves insideedgehockey.com and www.insideedgehockey.com. At cutover, update the public origin and review indexing and domain redirects.
-
-Middleware uses Next.js proxy.ts. Staff authorization is also enforced in every protected page, server action, and API; proxy is not the sole authorization boundary.
+Vercel project: `ieht-site`. GitHub: https://github.com/cjheuchert/ieht-site

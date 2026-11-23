@@ -1,3 +1,4 @@
+import { isRequiredPage } from "@/lib/puck/model";
 import type { MetadataRoute } from "next";
 import { content } from "@/lib/data";
 import { siteOrigin } from "@/lib/site-origin";
@@ -8,18 +9,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: root },
     { url: root + "/programs" },
+    { url: root + "/registrations" },
     { url: root + "/coaches" },
     { url: root + "/blog" },
     ...d.programs.map((p) => ({ url: root + "/programs/" + p.slug })),
     ...d.documents
-      .filter(
-        (p) =>
-          p.slug !== "home" &&
-          !(
-            p.kind === "page" &&
-            d.programs.some((program) => program.slug === p.slug)
-          ),
-      )
+      .filter((p) => p.slug !== "home" && !isRequiredPage(p.kind, p.slug))
       .map((p) => ({
         url:
           root +

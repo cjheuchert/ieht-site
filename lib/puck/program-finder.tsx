@@ -7,16 +7,22 @@ export function ProgramFinder({
   programs,
   offerings,
   initialSeason = "",
+  currentYear = Number(new Intl.DateTimeFormat("en-CA", { year: "numeric", timeZone: "America/Vancouver" }).format(new Date())),
 }: {
   programs: Program[];
   offerings: Offering[];
   initialSeason?: string;
+  currentYear?: number;
 }) {
   const [search, setSearch] = useState(""),
     [season, setSeason] = useState(initialSeason),
     [birth, setBirth] = useState(""),
     [venue, setVenue] = useState(""),
     [category, setCategory] = useState("");
+  const [showOtherYear, setShowOtherYear] = useState(false);
+  const quickYears = Array.from({ length: 10 }, (_, index) => String(currentYear - 5 - index));
+  const otherYears = Array.from({ length: 121 }, (_, index) => String(currentYear - index))
+    .filter(year => !quickYears.includes(year));
   const matches = useMemo(
     () =>
       programs.filter((p) => {
@@ -62,17 +68,6 @@ export function ProgramFinder({
           </select>
         </label>
         <label>
-          Birth year
-          <input
-            type="number"
-            min="1900"
-            max="2200"
-            placeholder="Any year"
-            value={birth}
-            onChange={(e) => setBirth(e.target.value)}
-          />
-        </label>
-        <label>
           Location
           <select value={venue} onChange={(e) => setVenue(e.target.value)}>
             <option value="">All locations</option>
@@ -100,12 +95,38 @@ export function ProgramFinder({
             setSearch("");
             setSeason("");
             setBirth("");
+            setShowOtherYear(false);
             setVenue("");
             setCategory("");
           }}
         >
           Clear filters
         </button>
+        <fieldset className="birth-year-filter">
+          <legend>Birth year</legend>
+          <div className="birth-year-options">
+            <button type="button" className="year-option" aria-pressed={!birth}
+              onClick={() => { setBirth(""); setShowOtherYear(false); }}>All years</button>
+            {quickYears.map(year => (
+              <button key={year} type="button" className="year-option" aria-pressed={birth === year}
+                onClick={() => { setBirth(year); setShowOtherYear(false); }}>{year}</button>
+            ))}
+            <button type="button" className="year-option"
+              aria-pressed={!!birth && !quickYears.includes(birth)}
+              aria-expanded={showOtherYear} aria-controls="other-birth-year"
+              onClick={() => setShowOtherYear(!showOtherYear)}>Other{birth && !quickYears.includes(birth) ? `: ${birth}` : ""}</button>
+            {showOtherYear && (
+              <label className="other-birth-year" id="other-birth-year">
+                <span>Choose another birth year</span>
+                <select autoFocus value={quickYears.includes(birth) ? "" : birth}
+                  onChange={event => setBirth(event.target.value)}>
+                  <option value="">Select year</option>
+                  {otherYears.map(year => <option key={year} value={year}>{year}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        </fieldset>
       </form>
       <p className="result-count" aria-live="polite">
         {matches.length} program{matches.length === 1 ? "" : "s"} found

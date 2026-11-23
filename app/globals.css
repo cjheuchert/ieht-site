@@ -57,12 +57,12 @@ p { margin:0 0 var(--space-4); }
 .content-section+.content-section { border-top:1px solid var(--color-border); }
 .section-heading { display:flex; justify-content:space-between; gap:var(--space-8); align-items:end; margin-bottom:var(--space-6); }
 .section-heading p:not(.kicker) { color:var(--color-text-muted); font-size:var(--type-ui); margin:0; }
-.finder { display:grid; grid-template-columns:1.5fr 1fr .8fr 1fr 1.2fr; gap:var(--space-3); padding:var(--space-4); background:var(--color-page); border:1px solid var(--color-border); border-top:3px solid var(--color-ink); }
+.finder { display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr auto; gap:var(--space-3); padding:var(--space-4); background:var(--color-page); border:1px solid var(--color-border); border-top:3px solid var(--color-ink); }
 .finder label { display:flex; flex-direction:column; gap:var(--space-2); font-size:var(--type-ui); font-weight:var(--weight-medium); min-width:0; }
 .finder input,.finder select { width:100%; min-width:0; height:var(--control-height); padding:var(--space-2) var(--space-2); background:var(--color-surface); border:1px solid var(--color-border-strong); border-radius:var(--radius-control); color:var(--color-ink); font-size:var(--type-ui); }
 .finder select { appearance:none; padding-right:var(--space-6); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4 3 3 3-3' fill='none' stroke='%23515961' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; }
 input::placeholder { color:var(--color-text-muted); opacity:1; }
-.filter-reset { justify-self:start; color:var(--color-red); border:0; background:none; text-decoration:underline; text-underline-offset:3px; font-size:var(--type-ui); padding:0; }
+.filter-reset { align-self:end; min-height:var(--control-height); justify-self:start; color:var(--color-red); border:0; background:none; text-decoration:underline; text-underline-offset:3px; font-size:var(--type-ui); padding:0; }
 .result-count { color:var(--color-text-muted); font-size:var(--type-ui); padding:var(--space-4) 0 var(--space-3); margin:0; }
 .program-list { border-top:1px solid var(--color-border); }
 .program-card { border:1px solid var(--color-border); padding:var(--space-6); background:var(--color-surface); display:flex; flex-direction:column; gap:var(--space-3); }
@@ -237,3 +237,11 @@ a:has(.btn):hover { text-decoration:none; }
 @media(prefers-reduced-motion:reduce) { .btn:hover,.puck-button:hover { transform:none; } }
 
 @media(prefers-reduced-motion:reduce) { .registration-card:hover,.registration-card:focus-visible { transform:none; } }
+
+.birth-year-filter { grid-column:1/-1; min-width:0; margin:0; padding:var(--space-4) 0 0; border:0; border-top:1px solid var(--color-border); }
+.birth-year-filter legend { float:left; width:100%; padding:0; margin-bottom:var(--space-3); font-size:var(--type-ui); font-weight:var(--weight-medium); }
+.birth-year-options { display:flex; flex-wrap:wrap; align-items:end; gap:var(--space-2); clear:both; }
+.year-option { min-height:var(--control-height); padding:var(--space-2) var(--space-3); border:1px solid var(--color-border-strong); border-radius:var(--radius-control); background:var(--color-surface); color:var(--color-ink); font-size:var(--type-ui); cursor:pointer; }
+.year-option:hover { border-color:var(--color-ink); }
+.year-option[aria-pressed="true"] { background:var(--color-ink); color:var(--color-on-dark); border-color:var(--color-ink); }
+.finder .other-birth-year { min-width:180px; }

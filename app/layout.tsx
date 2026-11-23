@@ -1,6 +1,5 @@
-import { designStyle } from "@/lib/puck/config";
-import "@/lib/puck/design.css";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import "./content-templates.css";
+import { headingFont, bodyFont } from "@/lib/content-templates/fonts";
 import { siteOrigin } from "@/lib/site-origin";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -8,8 +7,6 @@ import Link from "next/link";
 import { content } from "@/lib/data";
 import { SiteNavigation } from "@/components/site-navigation";
 
-const heading = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-heading' });
-const body = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -45,8 +42,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${heading.variable} ${body.variable} public-site`}
-        style={designStyle(data.documents.find(d => d.kind === "page" && d.slug === "site-theme")?.puck_data.root.props)}
+        className={`${headingFont.variable} ${bodyFont.variable} public-site`}
       >
         <a className="skip-link" href="#main">Skip to content</a>
         <div className="utility-bar">

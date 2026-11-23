@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import { content } from "@/lib/data";
+import { loginUrl } from "@/lib/login-url";
 import { SiteNavigation } from "@/components/site-navigation";
 
 export const dynamic = "force-dynamic";
@@ -45,19 +46,13 @@ export default async function RootLayout({
         className={`${headingFont.variable} ${bodyFont.variable} public-site`}
       >
         <a className="skip-link" href="#main">Skip to content</a>
-        <div className="utility-bar">
-          <div className="utility-inner">
-            <span>Vancouver &amp; Lower Mainland <span className="utility-divider">/</span> Since 2003</span>
-            <a href="https://register.insideedgehockey.com">Player login</a>
-          </div>
-        </div>
         <header className="site-header">
           <div className="header-inner">
             <Link className="brand" href="/" aria-label="Inside Edge Hockey home">
               <img src="/images/ie-logo-inverted.png" alt="Inside Edge Hockey Training" width="178" height="77" />
             </Link>
             <SiteNavigation items={navigation} />
-            <Link className="btn header-cta" href="/programs">Find a program</Link>
+            <a className="btn header-cta" href={loginUrl}>Login</a>
           </div>
         </header>
         <main id="main">{children}</main>
@@ -108,9 +103,13 @@ export default async function RootLayout({
               </Link>
             ))}
           </div>
-          <p className="copyright">
-            © {new Date().getUTCFullYear()} Inside Edge Hockey Training Ltd.
-          </p>
+          <div className="footer-bottom">
+            <p className="copyright">© {new Date().getUTCFullYear()} Inside Edge Hockey Training Ltd.</p>
+            <nav className="legal-links" aria-label="Legal">
+              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/terms-of-service">Terms of Service</Link>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>

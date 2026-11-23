@@ -20,3 +20,13 @@ pnpm dev
 Apply the PUCK migration in `ieht-sitegovern` and coordinate all four deployments before serving this build against existing content. See that repository's README for migration, site access and rollout details. Its database test validates the shared publishing contract; a local build does not verify the live player portal.
 
 Vercel project: `ieht-site`. GitHub: https://github.com/cjheuchert/ieht-site
+
+### Staged content release
+
+The Vercel preview includes `lib/staged-content.json` while the matching About
+and legal-page drafts await publication in Site Studio. Published replacements
+win automatically. Production never reads this preview overlay. Deploy the new
+`public/images/about.jpg` asset before publishing the About draft. The legal
+records are deliberately placeholders, not approved policy text. The future
+Login destination is `https://site.insideedgehockey.com/myieht/dashboard`; its
+identity allowlist change lives on `codex/ieht-dashboard-return` in Apps Hub.

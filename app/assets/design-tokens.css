@@ -1,6 +1,6 @@
 /* IEHT public design system. Canonical asset: edit here, never in PUCK.
  * Typography: Barlow Condensed 700 headings; Inter 400/500/600 UI and body.
- * Spacing: 4px base; corners: 2px controls/panels, square structural sections.
+ * Spacing: 4px base; corners: 6px controls / 12px cards, square structural sections.
  * Colors: semantic roles below; white text on red/dark, muted text on white.
  */
 :root {
@@ -50,13 +50,13 @@
   --space-16:4rem;
   --space-20:5rem;
   --space-28:7rem;
-  --radius-control:.125rem;
-  --radius-panel:.125rem;
+  --radius-control:.375rem;
+  --radius-panel:.75rem;
   --radius-none:0;
   --page-gutter:var(--space-8);
   --section-space:var(--space-8);
   --panel-padding:var(--space-6);
-  --control-height:2.75rem;
+  --control-height:2.5rem;
   --container-width:80rem;
   --content-width:76rem;
 }

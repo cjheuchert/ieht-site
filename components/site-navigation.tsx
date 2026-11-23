@@ -18,7 +18,6 @@ export function SiteNavigation({ items }: { items: NavigationItem[] }) {
           const active = item.url === "/" ? pathname === "/" : pathname === item.url || pathname.startsWith(item.url + "/");
           return <Link key={item.url} href={item.url} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}</Link>;
         })}
-        <a className="mobile-account" href="https://register.insideedgehockey.com">Player login</a>
       </nav>
     </>
   );

@@ -1,3 +1,4 @@
+import { previewContent } from "./staged-content";
 import { cache } from "react";
 import { asWebsite } from "./db";
 import type { Program, Offering, Session } from "./puck/runtime";
@@ -21,7 +22,7 @@ export const content = cache(async () => {
       programs: [] as Program[],
       offerings: [] as Offering[],
       sessions: [] as Session[],
-      documents: [] as Document[],
+      documents: previewContent([]),
       settings: null as null | {
         navigation: { label: string; url: string }[];
         footer: string;
@@ -47,6 +48,7 @@ export const content = cache(async () => {
   }));
   return {
     ...result,
+    documents: previewContent(result.documents),
     configured: true,
     settings: result.settings as {
       navigation: { label: string; url: string }[];

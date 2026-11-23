@@ -1,3 +1,4 @@
+import { contentImage } from "@/lib/content-image";
 import Link from "next/link";
 import { content } from "@/lib/data";
 export const metadata = { title: "Our coaches" };
@@ -20,19 +21,22 @@ export default async function Coaches() {
       <div className="program-grid">
         {data.documents
           .filter((d) => d.kind === "coach")
-          .map((d) => (
+          .map((d) => {
+            const photo = contentImage(d.puck_data.content);
+            return (
             <Link
               href={"/coaches/" + d.slug}
-              className="program-card"
+              className="program-card coach-card"
               key={d.id}
             >
-              <h2>{d.title}</h2>
+              {photo ? <img className="coach-card-photo" src={photo.url} alt={photo.alt || d.title} loading="lazy" /> : <div className="coach-photo-placeholder" aria-hidden>{d.title.split(" ").map(word => word[0]).join("")}</div>}
+              <div className="coach-card-body"><h2>{d.title}</h2>
               <p>{d.description}</p>
               <span className="btn card-action">
                 Meet {d.title.split(" ")[0]}
-              </span>
+              </span></div>
             </Link>
-          ))}
+          );})}
       </div>
     </div>
   );

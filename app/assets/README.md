@@ -18,8 +18,8 @@
 | Sections | 32px desktop / 24px mobile vertical spacing |
 | Page gutters | 32px desktop / 20px mobile |
 | Panels | 24px desktop / 16px mobile padding |
-| Controls | 44px minimum height, 12px × 20px padding |
-| Corners | 2px controls and panels; square page sections |
+| Controls | 40px minimum height, 8px × 16px padding |
+| Corners | 6px controls, 12px cards and panels; square page sections |
 
 Use the semantic CSS variables rather than new literal colors or type sizes.
 Layout-specific image dimensions, breakpoints, and border widths are not spacing tokens.

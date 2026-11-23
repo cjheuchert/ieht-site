@@ -213,6 +213,9 @@ a:has(.btn):hover { text-decoration:none; }
 .site-footer .legal-links a { margin:0; }
 .program-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-6); border:0; }
 .registration-card { display:flex; flex-direction:column; padding:0; overflow:hidden; border:1px solid var(--color-border); border-radius:var(--radius-panel); background:var(--color-surface); }
+.registration-card { color:inherit; text-decoration:none; transition:transform .18s ease; }
+.registration-card:hover,.registration-card:focus-visible { text-decoration:none; transform:translateY(-4px) scale(1.02); }
+.registration-card>.btn:hover { transform:none; }
 .registration-banner { position:relative; height:160px; background:var(--color-dark); }
 .registration-banner>img { width:100%; height:100%; object-fit:cover; }
 .registration-category { position:absolute; left:var(--space-4); top:var(--space-4); padding:var(--space-1) var(--space-2); border-radius:var(--radius-control); background:var(--color-red); color:var(--color-on-dark); font-size:var(--type-meta); font-weight:var(--weight-semibold); }
@@ -232,3 +235,5 @@ a:has(.btn):hover { text-decoration:none; }
 @media(max-width:1000px) { .program-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:640px) { .program-list { grid-template-columns:1fr; } .coach-card-photo { height:320px; } }
 @media(prefers-reduced-motion:reduce) { .btn:hover,.puck-button:hover { transform:none; } }
+
+@media(prefers-reduced-motion:reduce) { .registration-card:hover,.registration-card:focus-visible { transform:none; } }

@@ -10,14 +10,14 @@ export function ProgramCard({ program, offerings = [], banner }: { program: Prog
   const prices = available.filter(offering => offering.currency === currency).map(offering => offering.price_cents);
   const destination = "/programs/" + program.slug;
   return (
-    <article className="registration-card">
+    <Link className="registration-card" href={destination} aria-label={"View details — " + program.name}>
       <div className="registration-banner">
         <img src={banner || "/images/on-ice.jpg"} alt="" loading="lazy" />
         <span className="registration-category">{program.category}</span>
       </div>
       <div className="registration-logo"><img src="/images/ie-logo-inverted.png" alt="Inside Edge Hockey" /></div>
       <div className="registration-content">
-        <h3><Link href={destination}>{program.name}</Link></h3>
+        <h3>{program.name}</h3>
         <p>{program.summary}</p>
         <dl className="registration-details">
           <div><dt>Season</dt><dd>{seasons.length ? seasons.join(" · ") : "Dates to be announced"}</dd></div>
@@ -26,7 +26,7 @@ export function ProgramCard({ program, offerings = [], banner }: { program: Prog
           <div><dt>Program fee</dt><dd>{prices.length ? `From ${new Intl.NumberFormat("en-CA", { style:"currency", currency }).format(Math.min(...prices) / 100)}` : "Contact for details"}</dd></div>
         </dl>
       </div>
-      <Link className="btn" href={destination} aria-label={"View details — " + program.name}>View details</Link>
-    </article>
+      <span className="btn">View details</span>
+    </Link>
   );
 }

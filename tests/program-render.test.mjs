@@ -44,6 +44,8 @@ test("clinic details show ordered sessions, cancellations, fees and registration
   const table = html.slice(html.indexOf("<tbody>"));
   assert.ok(table.indexOf("Jul 12") < table.indexOf("Jul 13"));
   assert.ok(!table.includes("Other Rink"));
+  assert.match(table, /<th scope="row">Jul 13, 2027<span class="session-cancelled">Cancelled<\/span><\/th>/);
+  assert.ok(html.includes("Scroll to view all session details."));
   assert.ok(html.indexOf("program-back-bar") < html.indexOf("program-detail-banner"));
 });
 test("team program never shows sessions or invented date placeholders", () => {

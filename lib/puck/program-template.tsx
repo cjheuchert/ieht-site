@@ -56,13 +56,15 @@ export function ProgramTemplate({ program, offering: o, sessions }: {
                     <h3>Session schedule</h3>
                     <p className="schedule-timezone">All session times are Pacific.</p>
                     {schedule.length ? (
+                      <>
+                      <p className="schedule-scroll-hint">Scroll to view all session details.</p>
                       <div className="schedule-scroll" tabIndex={0} role="region" aria-label="Session schedule">
                         <table className="program-session-table">
                           <caption className="sr-only">{o.name} session dates, times and locations</caption>
                           <thead><tr><th scope="col">Date</th><th scope="col">Time (Pacific)</th><th scope="col">Duration</th><th scope="col">Location</th><th scope="col">Status</th></tr></thead>
                           <tbody>{schedule.map(s => (
                             <tr key={s.id}>
-                              <th scope="row">{date(s.starts_at)}</th>
+                              <th scope="row">{date(s.starts_at)}{s.status === "cancelled" && <span className="session-cancelled">Cancelled</span>}</th>
                               <td>{time(s.starts_at)} – {date(s.starts_at) !== date(s.ends_at) ? `${date(s.ends_at)} ` : ""}{time(s.ends_at)}</td>
                               <td>{Math.max(0, Math.round((Date.parse(s.ends_at) - Date.parse(s.starts_at)) / 60000))} min</td>
                               <td>{s.venue || o.venue || "To be announced"}</td>
@@ -71,6 +73,7 @@ export function ProgramTemplate({ program, offering: o, sessions }: {
                           ))}</tbody>
                         </table>
                       </div>
+                      </>
                     ) : <p className="schedule-empty">Session dates and times will be posted here when confirmed.</p>}
                   </>
                 )}

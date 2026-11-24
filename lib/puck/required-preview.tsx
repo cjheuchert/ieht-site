@@ -22,12 +22,13 @@ export function RequiredPreview({
         <ProgramFinder programs={data.programs} offerings={data.offerings} />
       </div>
     );
-  const program = data.programs[0];
-  if (program)
+  const offering = data.offerings[0];
+  const program = data.programs.find(program => program.id === offering?.program_id);
+  if (program && offering)
     return (
       <ProgramTemplate
         program={program}
-        offerings={data.offerings.filter((o) => o.program_id === program.id)}
+        offering={offering}
         sessions={data.sessions}
       />
     );

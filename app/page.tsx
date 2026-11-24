@@ -3,14 +3,13 @@ import { content } from "@/lib/data";
 import { PuckPage } from "@/lib/puck/render";
 import { parsePage } from "@/lib/puck/model";
 import { ProgramCard } from "@/lib/puck/program-card";
+import { featuredPrograms as selectFeaturedPrograms } from "@/lib/puck/customer-programs";
 import { featuredProgramSlugs } from "@/lib/featured-programs";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const data = await content();
-  const featuredPrograms = featuredProgramSlugs.flatMap(slug =>
-    data.programs.filter(program => program.slug === slug),
-  );
+  const featuredPrograms = selectFeaturedPrograms(data.programs, data.offerings, featuredProgramSlugs);
   const home = data.documents.find(d => d.kind === "page" && d.slug === "home");
   const page = home ? parsePage(home.puck_data) : null;
   const hero = page?.content.find(block => block.type === "Hero")?.props;
@@ -47,8 +46,8 @@ export default async function Home() {
         </div>
         {featuredPrograms.length > 0 ? (
           <div className="program-list">
-            {featuredPrograms.map(program => (
-              <ProgramCard key={program.id} program={program} offerings={data.offerings} />
+            {featuredPrograms.map(({ catalog, offering }) => (
+              <ProgramCard key={offering.id} program={catalog} offering={offering} />
             ))}
           </div>
         ) : (

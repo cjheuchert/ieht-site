@@ -8,6 +8,10 @@ export type Program = {
 export type Offering = {
   id: string;
   program_id: string;
+  program_type: "clinic" | "team";
+  group_id?: string;
+  location_id?: string | null;
+  arena_id?: string | null;
   name: string;
   season: string;
   year: number;

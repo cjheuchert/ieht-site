@@ -1,0 +1,9 @@
+export type Player = { player_number: string; first_name: string; last_name: string; date_of_birth: string; height_cm: number|null; weight_kg: number|null; shoots_catches: string|null; position: string|null; is_creator: boolean };
+export type LinkedAccount = { link_handle: string; name: string; revoked: boolean };
+export type Registration = { id: string; player_number: string; first_name: string; last_name: string; offering_id: string; program_name: string; program_type: string; status: string; can_manage: boolean; created_at: string };
+export type Session = { id: string; registration_id: string; player_number: string; player_name: string; offering_id: string; program_name: string; starts_at: string; ends_at: string; venue: string; status: string; revision: number };
+export type Program = { id: string; name: string; program_type: string; season: string; year: number; birth_year_min: number|null; birth_year_max: number|null; price_cents: number; capacity: number; enrolled_count: number; venue: string };
+export type Payment = { id: string; amount_cents: number; method: string; reference: string|null; paid_at: string; receipt_number: string };
+export type Invoice = { id: string; invoice_number: string; enrolment_id: string; program_name: string; player_number: string; player_name: string; total_cents: number; currency: string; status: string; paid_cents: number; balance_cents: number; issued_at: string; lines: {description:string;quantity:number;unit_price_cents:number;total_cents:number}[]; payments: Payment[] };
+export function money(cents: number, currency='CAD') { return new Intl.NumberFormat('en-CA',{style:'currency',currency}).format(cents/100); }
+export function date(value: string, time=false) { return new Intl.DateTimeFormat('en-CA', {timeZone:'America/Vancouver',dateStyle:'medium',...(time ? {timeStyle:'short' as const} : {})}).format(new Date(value.length===10 ? value+'T12:00:00Z' : value)); }

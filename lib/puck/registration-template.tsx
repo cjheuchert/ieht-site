@@ -12,7 +12,7 @@ export function RegistrationTemplate() {
       </Link>
       <h2>Already registered?</h2>
       <p>Use the player portal to manage your registration.</p>
-      <a className="btn" href="https://register.insideedgehockey.com">
+      <a className="btn" href="/myieht/dashboard">
         Player login
       </a>
     </section>

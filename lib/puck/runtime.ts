@@ -43,5 +43,5 @@ export function registrationState(o: Offering, now = Date.now()) {
   if (o.registration_closes_at && Date.parse(o.registration_closes_at) <= now)
     return "Closed";
   if (o.enrolled_count >= o.capacity) return "Full";
-  return o.registration_url ? "Register" : "Contact to register";
+  return "Register";
 }

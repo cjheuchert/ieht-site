@@ -51,3 +51,17 @@ Folders and Program Groups are internal and are never shown in the public flow.
   IDs, offering IDs and session IDs remain stable.
 
 The new rendering tests use synthetic data; they do not create live registrations.
+
+## MyIEHT customer portal
+
+`/myieht/dashboard` is the customer overview. `/myieht/players` manages canonical PlayerDB players and immediate exact-match linking; `/myieht/registrations` shows linked players' registrations and Clinic session dates; `/myieht/billing` shows only the current payer's invoices and recorded-payment receipts. Printable invoice and receipt pages support the browser's Save as PDF option. No payment checkout or synthetic receipts are created here.
+
+Authentication remains exclusively at `identity.insideedgehockey.com`. The portal uses the shared Supabase project (`NEXT_PUBLIC_SUPABASE_URL` and its publishable/anonymous `NEXT_PUBLIC_SUPABASE_ANON_KEY`) to verify the user and MFA, with refresh cookies handled by the proxy. Production shares the existing `.insideedgehockey.com` session cookie; preview and local cookies stay host-only. Central Identity accepts canonical `/myieht` return paths. There is no separate login UI or preview authentication bypass.
+
+Customer data never uses the public website role. `lib/myieht/rpc.ts` executes an explicit allowlist of parameterized functions through `POSTGRES_URL`, in a transaction with verified JWT claims and `SET LOCAL ROLE authenticated`. PlayerDB and Registrations functions enforce active account status, MFA, current player links, creator controls, and payer ownership independently. Apply the canonical PlayerDB account migration before the MyIEHT registration/billing migration before deploying these routes. The connection must be able to assume the authenticated role; no PostgREST schema exposure is needed.
+
+Players retain immutable eight-digit public IDs. Linked accounts can edit basic player details. Only the original creator sees other linked account names and can remove or restore access; emails and account IDs are not displayed. Exact-match linking failures are committed normally so database rate limits and audit events persist. Removed links cannot be immediately recreated by the removed account.
+
+Only the registration creator can cancel it. Unpaid invoices are voided; recorded payments require a refund review, not an automatic refund. Invoices remain payer-owned even after a player link is removed. Customer actions never accept a payer or creator identity from the browser, and never edit financial records.
+
+Run `pnpm typecheck`, `pnpm test`, and `pnpm build`. The portal auth/action tests use mocked service boundaries; they do not substitute for the separate database permission tests or authenticated browser verification.

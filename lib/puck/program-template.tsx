@@ -87,10 +87,10 @@ export function ProgramTemplate({ program, offering: o, sessions }: {
                   {o.registration_opens_at && <div><dt>Registration opens</dt><dd>{date(o.registration_opens_at)} · {time(o.registration_opens_at)} Pacific</dd></div>}
                   {o.registration_closes_at && <div><dt>Registration closes</dt><dd>{date(o.registration_closes_at)} · {time(o.registration_closes_at)} Pacific</dd></div>}
                 </dl>
-                {state === "Register" && o.registration_url ? (
-                  <a className="btn" href={o.registration_url}>Register now</a>
+                {["Register", "Full"].includes(state) ? (
+                  <Link className="btn" href={`/myieht/registrations/new/${o.id}`}>{state === "Full" ? "Join waitlist" : "Register now"}</Link>
                 ) : (
-                  <Link className="btn" href="/contact">{state === "Full" ? "Ask about the waitlist" : state === "Contact to register" ? "Contact to register" : "Ask about this program"}</Link>
+                  <Link className="btn" href="/contact">Ask about this program</Link>
                 )}
                 <Link className="booking-help" href="/contact">Questions about fit or equipment?</Link>
               </aside>

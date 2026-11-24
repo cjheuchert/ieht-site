@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import { portalRead } from '@/lib/myieht/auth';
+import type { Player,Program } from '@/lib/myieht/types';
+import { PortalHeading,Empty } from './display';
+import { EnrolForm } from './forms';
+export async function EnrolPage({selected}:{selected?:string}) {const path='/myieht/registrations/new'+(selected?'/'+selected:'');const [players,programs]=await Promise.all([portalRead<Player[]>('playermanager','my_players',{},path),portalRead<Program[]>('registrations','customer_programs',{},path)]);return <><Link href="/myieht/registrations">← Registrations</Link><PortalHeading title="Register a player" description="Choose an age-group program for one of your linked players."/>{!players.length?<Empty><p>Add a player before registering.</p><Link className="btn" href="/myieht/players">Manage players</Link></Empty>:!programs.length?<Empty>No programs are currently open for registration. Please check back or contact Inside Edge.</Empty>:<section className="portal-panel">{selected&&!programs.some(p=>p.id===selected)&&<p className="portal-notice">This program is not currently open for registration. You can choose another available program below.</p>}<EnrolForm players={players} programs={programs} selected={programs.some(p=>p.id===selected)?selected:undefined}/></section>}</>;}

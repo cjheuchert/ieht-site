@@ -17,7 +17,7 @@ test('proxy preserves public legacy redirects and never initializes customer aut
  let clients=0;
  const response={next:()=>({kind:'next'}),redirect:(url,status)=>({kind:'redirect',url:String(url),status})};
  const mod=load('../proxy.ts',{'@supabase/ssr':{createServerClient:()=>{clients++;throw Error('unexpected auth')}},'next/server':{NextResponse:response},'./lib/myieht/session':{portalCookieOptions,portalLogin},'./lib/redirects':{legacyDestination:path=>path==='/About'?'/about':null},'./lib/site-origin':{siteOrigin:new URL('https://site.insideedgehockey.com')}});
- const request=path=>({headers:new Map([['host','site.insideedgehockey.com']]),nextUrl:new URL('https://site.insideedgehockey.com'+path)});
+ const request=path=>({headers:new Map([['host','site.insideedgehockey.com']]),cookies:{getAll:()=>[]},nextUrl:new URL('https://site.insideedgehockey.com'+path)});
  assert.equal((await mod.proxy(request('/programs'))).kind,'next');
  const redirect=await mod.proxy(request('/About'));assert.equal(redirect.status,308);assert.equal(redirect.url,'https://site.insideedgehockey.com/about');assert.equal(clients,0);
 });

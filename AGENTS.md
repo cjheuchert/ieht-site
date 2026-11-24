@@ -36,3 +36,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Action control design
+
+NEVER use hyperlink-style buttons. Every action control, including secondary actions, back controls, detail actions, filter reset, and booking help, must use filled button styling from the shared design tokens (`btn` / `puck-button`). Buttons must never gain an underline on hover; use the established subtle expansion interaction. Preserve ordinary editorial links and navigation links as links.

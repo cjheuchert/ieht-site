@@ -28,7 +28,9 @@ export async function proxy(request: NextRequest) {
     destination.search = url.search;
     return NextResponse.redirect(destination, 308);
   }
-  if (url.pathname !== '/myieht' && !url.pathname.startsWith('/myieht/')) return NextResponse.next();
+  const protectedPage = url.pathname === '/myieht' || url.pathname.startsWith('/myieht/');
+  const hasSession = request.cookies.getAll().some(cookie => /^sb-.*-auth-token(?:\.\d+)?$/.test(cookie.name));
+  if (!protectedPage && !hasSession) return NextResponse.next();
 
   let response = NextResponse.next({ request });
   const client = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
@@ -48,7 +50,7 @@ export async function proxy(request: NextRequest) {
     const {data,error:claimsError}=await client.auth.getClaims();
     if(claimsError||data?.claims.aal!=='aal2') destination=portalLogin(request.nextUrl.pathname,true);
   }
-  if(destination) {
+  if(destination && protectedPage) {
     const redirect=NextResponse.redirect(destination);
     response.cookies.getAll().forEach(cookie=>redirect.cookies.set(cookie));
     redirect.headers.set('Cache-Control','private, no-store');

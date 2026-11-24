@@ -92,7 +92,7 @@ export function ProgramTemplate({ program, offering: o, sessions }: {
                 ) : (
                   <Link className="btn" href="/contact">Ask about this program</Link>
                 )}
-                <Link className="booking-help" href="/contact">Questions about fit or equipment?</Link>
+                <Link className="btn btn-outline booking-help" href="/contact">Questions about fit or equipment?</Link>
               </aside>
             </div>
           </article>

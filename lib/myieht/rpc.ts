@@ -8,6 +8,9 @@ export async function accountRpc(claims: {sub:string;aal?:string;session_id?:str
     const n = (key:string) => a[key] == null ? null : Number(a[key]);
     let rows;
     switch (`${schema}.${rpc}`) {
+      case 'identity.update_my_profile': rows=await tx`select identity.update_my_profile(${s('p_name')},${s('p_phone')}) as value`; break;
+      case 'identity.set_my_avatar': rows=await tx`select identity.set_my_avatar(${s('p_path')}) as value`; break;
+      case 'identity.my_profile': rows=await tx`select jsonb_build_object('name',name,'email',email,'phone',phone,'avatar_url',avatar_url) as value from identity.profiles where id=playermanager.require_account()`; break;
       case 'playermanager.my_account': rows=await tx`select playermanager.my_account() as value`; break;
       case 'playermanager.my_players': rows=await tx`select playermanager.my_players() as value`; return rows.map(r=>r.value);
       case 'playermanager.other_accounts': rows=await tx`select playermanager.other_accounts(${s('p_player_number')}) as value`; return rows.map(r=>r.value);

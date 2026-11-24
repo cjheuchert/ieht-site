@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import { content } from "@/lib/data";
-import { loginUrl } from "@/lib/login-url";
+import { HeaderAccount } from "@/components/header-account";
+import { headerProfile } from "@/lib/myieht/header-profile";
+import "./account-menu.css";
 import { SiteNavigation } from "@/components/site-navigation";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const data = await content();
+  const [data, profile] = await Promise.all([content(), headerProfile()]);
   const branding = data.settings?.branding || {};
   const navigation = data.settings?.navigation?.length
     ? data.settings.navigation
@@ -52,7 +54,7 @@ export default async function RootLayout({
               <img src="/images/ie-logo-inverted.png" alt="Inside Edge Hockey Training" width="178" height="77" />
             </Link>
             <SiteNavigation items={navigation} />
-            <a className="btn header-cta" href={loginUrl}>Login</a>
+            <HeaderAccount profile={profile} />
           </div>
         </header>
         <main id="main">{children}</main>

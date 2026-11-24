@@ -71,7 +71,7 @@ export function ProgramFinder({
           </select>
         </label>
         <button
-          className="filter-reset"
+          className="btn btn-outline filter-reset"
           type="button"
           onClick={() => {
             setSearch("");

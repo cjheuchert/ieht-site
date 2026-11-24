@@ -20,7 +20,7 @@ export async function requirePortal(path = '/myieht/dashboard') {
   const claims = {sub:user.id,aal:String(verified.claims.aal || 'aal1'),session_id:typeof verified.claims.session_id==='string'?verified.claims.session_id:undefined};
   const account = await accountRpc(claims,'playermanager','my_account');
   if (!account || !['customer','staff'].includes(account.account_type)) throw new Error('Your account is not available. Please contact Inside Edge for assistance.');
-  return { claims, account: account as { name: string; account_type: string } };
+  return { client, claims, account: account as { name: string; account_type: string } };
 }
 export async function portalRead<T>(schema: 'playermanager'|'registrations', rpc: string, args: Record<string, unknown> = {}, path?: string): Promise<T> {
   const { claims } = await requirePortal(path);

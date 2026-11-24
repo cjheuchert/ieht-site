@@ -24,7 +24,7 @@ export default async function Home() {
           <p>{heroText("body", "Hockey development for every stage. Find the right training, compare program details, and take your next step on the ice.")}</p>
           <div className="hero-actions">
             <Link className="btn" href="/programs">Find your program</Link>
-            <Link className="hero-secondary" href="/contact">Get help choosing</Link>
+            <Link className="btn hero-secondary" href="/contact">Get help choosing</Link>
           </div>
           <p className="hero-caption">Learn to play / Skill development / Camps / Game play</p>
         </div>
@@ -36,7 +36,7 @@ export default async function Home() {
       <nav className="quick-nav" aria-label="Quick links">
         <Link href="/programs"><strong>Programs</strong><span>Find your next session</span></Link>
         <Link href="/coaches"><strong>Coaching team</strong><span>Meet your instructors</span></Link>
-        <a href="https://register.insideedgehockey.com"><strong>Player account</strong><span>Manage your registration</span></a>
+        <a href="/myieht/dashboard"><strong>Player account</strong><span>Manage your registration</span></a>
         <Link href="/contact"><strong>Contact &amp; locations</strong><span>Get help from our team</span></Link>
       </nav>
       <section className="content-section directory-section" id="featured-programs">

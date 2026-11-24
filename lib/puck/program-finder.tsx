@@ -1,45 +1,34 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import Link from "next/link";
+import { customerPrograms, matchesProgram } from "./customer-programs";
 import { ProgramCard } from "./program-card";
 import type { Program, Offering } from "./runtime";
 export function ProgramFinder({
   programs,
   offerings,
   initialSeason = "",
+  currentYear = Number(new Intl.DateTimeFormat("en-CA", { year: "numeric", timeZone: "America/Vancouver" }).format(new Date())),
 }: {
   programs: Program[];
   offerings: Offering[];
   initialSeason?: string;
+  currentYear?: number;
 }) {
   const [search, setSearch] = useState(""),
     [season, setSeason] = useState(initialSeason),
     [birth, setBirth] = useState(""),
     [venue, setVenue] = useState(""),
-    [category, setCategory] = useState("");
+    [type, setType] = useState("");
+  const [showOtherYear, setShowOtherYear] = useState(false);
+  const quickYears = Array.from({ length: 10 }, (_, index) => String(currentYear - 5 - index));
+  const otherYears = Array.from({ length: 121 }, (_, index) => String(currentYear - index))
+    .filter(year => !quickYears.includes(year));
+  const otherYearId = useId();
+  const choices = useMemo(() => customerPrograms(programs, offerings), [programs, offerings]);
   const matches = useMemo(
-    () =>
-      programs.filter((p) => {
-        if (
-          search &&
-          !`${p.name} ${p.summary}`.toLowerCase().includes(search.toLowerCase())
-        )
-          return false;
-        if (category && p.category !== category) return false;
-        const relevant = offerings.filter((o) => o.program_id === p.id);
-        return (
-          (!season && !birth && !venue) ||
-          relevant.some(
-            (o) =>
-              (!season || o.season === season) &&
-              (!venue || o.venue === venue) &&
-              (!birth ||
-                ((!o.birth_year_min || Number(birth) >= o.birth_year_min) &&
-                  (!o.birth_year_max || Number(birth) <= o.birth_year_max))),
-          )
-        );
-      }),
-    [programs, offerings, search, season, birth, venue, category],
+    () => choices.filter(program => matchesProgram(program, { search, season, birth, venue, type })),
+    [choices, search, season, birth, venue, type],
   );
   return (
     <>
@@ -62,17 +51,6 @@ export function ProgramFinder({
           </select>
         </label>
         <label>
-          Birth year
-          <input
-            type="number"
-            min="1900"
-            max="2200"
-            placeholder="Any year"
-            value={birth}
-            onChange={(e) => setBirth(e.target.value)}
-          />
-        </label>
-        <label>
           Location
           <select value={venue} onChange={(e) => setVenue(e.target.value)}>
             <option value="">All locations</option>
@@ -84,13 +62,12 @@ export function ProgramFinder({
         <label>
           Program type
           <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            value={type}
+            onChange={(e) => setType(e.target.value)}
           >
             <option value="">All types</option>
-            {[...new Set(programs.map((p) => p.category))].map((v) => (
-              <option key={v}>{v}</option>
-            ))}
+            <option value="clinic">Clinics</option>
+            <option value="team">Teams</option>
           </select>
         </label>
         <button
@@ -100,22 +77,48 @@ export function ProgramFinder({
             setSearch("");
             setSeason("");
             setBirth("");
+            setShowOtherYear(false);
             setVenue("");
-            setCategory("");
+            setType("");
           }}
         >
           Clear filters
         </button>
+        <fieldset className="birth-year-filter">
+          <legend>Birth year</legend>
+          <div className="birth-year-options">
+            <button type="button" className="year-option" aria-pressed={!birth}
+              onClick={() => { setBirth(""); setShowOtherYear(false); }}>All years</button>
+            {quickYears.map(year => (
+              <button key={year} type="button" className="year-option" aria-pressed={birth === year}
+                onClick={() => { setBirth(year); setShowOtherYear(false); }}>{year}</button>
+            ))}
+            <button type="button" className="year-option"
+              aria-pressed={!!birth && !quickYears.includes(birth)}
+              aria-expanded={showOtherYear} aria-controls={showOtherYear ? otherYearId : undefined}
+              onClick={() => setShowOtherYear(!showOtherYear)}>Other{birth && !quickYears.includes(birth) ? `: ${birth}` : ""}</button>
+            {showOtherYear && (
+              <label className="other-birth-year" id={otherYearId}>
+                <span>Choose another birth year</span>
+                <select autoFocus value={quickYears.includes(birth) ? "" : birth}
+                  onChange={event => setBirth(event.target.value)}>
+                  <option value="">Select year</option>
+                  {otherYears.map(year => <option key={year} value={year}>{year}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        </fieldset>
       </form>
       <p className="result-count" aria-live="polite">
         {matches.length} program{matches.length === 1 ? "" : "s"} found
       </p>
-      <div className="program-grid">
-        {matches.map((program) => (
+      <div className="program-list">
+        {matches.map(({ catalog, offering }) => (
           <ProgramCard
-            key={program.id}
-            program={program}
-            offerings={offerings}
+            key={offering.id}
+            program={catalog}
+            offering={offering}
           />
         ))}
       </div>

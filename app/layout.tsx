@@ -1,12 +1,12 @@
-import { defaultDesign } from "@/lib/puck/model";
-import { designStyle } from "@/lib/puck/config";
-import "@/lib/puck/design.css";
+import "./content-templates.css";
+import { headingFont, bodyFont } from "@/lib/content-templates/fonts";
 import { siteOrigin } from "@/lib/site-origin";
 import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
 import { content } from "@/lib/data";
-import { PhotoBackground } from "@/components/photo-background";
+import { loginUrl } from "@/lib/login-url";
+import { SiteNavigation } from "@/components/site-navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -43,68 +43,24 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        style={designStyle({
-          ...defaultDesign,
-          ...data.documents.find(
-            (d) => d.kind === "page" && d.slug === "site-theme",
-          )?.puck_data.root.props,
-        })}
+        className={`${headingFont.variable} ${bodyFont.variable} public-site`}
       >
-        <PhotoBackground
-          images={[
-            "/images/on-ice.jpg",
-            "/images/training-background.jpg",
-            "/images/hockey-background.jpg",
-          ]}
-        />
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <div className="announcement">
-          {branding.announcement}{" "}
-          <Link className="btn" href="/programs">
-            {branding.announcement_label}
-          </Link>
-        </div>
+        <a className="skip-link" href="#main">Skip to content</a>
         <header className="site-header">
-          <Link className="brand" href="/" aria-label="Inside Edge Hockey home">
-            <img
-              src="/images/ie-logo-inverted.png"
-              alt="Inside Edge Hockey Training"
-              width="178"
-              height="77"
-            />
-          </Link>
-          <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.map((l) => (
-              <Link key={l.url} href={l.url}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          <a
-            className="btn player-login"
-            href="https://register.insideedgehockey.com"
-          >
-            Player login
-          </a>
-          <details className="mobile-nav">
-            <summary>Menu</summary>
-            <nav aria-label="Mobile navigation">
-              {navigation.map((l) => (
-                <Link key={l.url} href={l.url}>
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-          </details>
+          <div className="header-inner">
+            <Link className="brand" href="/" aria-label="Inside Edge Hockey home">
+              <img src="/images/ie-logo-inverted.png" alt="Inside Edge Hockey Training" width="178" height="77" />
+            </Link>
+            <SiteNavigation items={navigation} />
+            <a className="btn header-cta" href={loginUrl}>Login</a>
+          </div>
         </header>
         <main id="main">{children}</main>
         <section className="contact-banner">
-          <p className="kicker">{branding.banner_kicker}</p>
-          <h2>{branding.banner_title}</h2>
-          <Link className="btn light" href="/programs">
-            {branding.banner_label}
+          <p className="kicker">{branding.banner_kicker || "Need help choosing?"}</p>
+          <h2>{branding.banner_title || "Find the right fit for your player."}</h2>
+          <Link className="btn light" href="/contact">
+            {"Contact our team"}
           </Link>
         </section>
         <footer className="site-footer">
@@ -147,9 +103,13 @@ export default async function RootLayout({
               </Link>
             ))}
           </div>
-          <p className="copyright">
-            © {new Date().getUTCFullYear()} Inside Edge Hockey Training Ltd.
-          </p>
+          <div className="footer-bottom">
+            <p className="copyright">© {new Date().getUTCFullYear()} Inside Edge Hockey Training Ltd.</p>
+            <nav className="legal-links" aria-label="Legal">
+              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/terms-of-service">Terms of Service</Link>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>

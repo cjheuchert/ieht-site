@@ -1,0 +1,145 @@
+[
+  {
+    "slug": "about",
+    "title": "We Are Inside Edge Hockey",
+    "description": "We Are Inside Edge Hockey",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "about-title",
+            "text": "We Are Inside Edge Hockey",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Heading",
+          "props": {
+            "id": "about-subtitle",
+            "text": "Premier Hockey Training Since 2003",
+            "level": "h2",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Grid",
+          "props": {
+            "id": "about-layout",
+            "columns": 2,
+            "items": [
+              {
+                "type": "Image",
+                "props": {
+                  "id": "about-photo",
+                  "url": "/images/about.jpg",
+                  "alt": "Inside Edge Hockey training",
+                  "fit": "contain"
+                }
+              },
+              {
+                "type": "Text",
+                "props": {
+                  "id": "about-copy",
+                  "text": "At Inside Edge, we believe in a well-rounded approach to the game of hockey. Our premier training school offers an affordable variety of programs to challenge your child to be the best player they can be. As providers of the largest learn-to-play hockey program in Western Canada, we specialize in minor hockey training, from the time your child first sets foot on the ice.\n\nOur elite team of coaches offers constructive and positive feedback to help build your child\u2019s confidence, not only in the rink, but to take with them out into the world.\n\nWe strive to provide your child with an active workout where they will master new skills, make great friends, and always, leave with a bright smile on their face.\n\nWe\u2019re passionate about the game of hockey and our goal is to make your child\u2019s hockey dreams come true. So come join us on the ice and make memories to last a lifetime.\n\nWe\u2019re Inside Edge,\n\nYour hockey family, at any level of the game.",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "privacy-policy",
+    "title": "Privacy Policy",
+    "description": "Privacy Policy",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "privacy-policy-title",
+            "text": "Privacy Policy",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "privacy-policy-copy",
+            "text": "Policy content is being prepared. For questions, contact info@insideedgehockey.com.",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "terms-of-service",
+    "title": "Terms of Service",
+    "description": "Terms of Service",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "terms-of-service-title",
+            "text": "Terms of Service",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "terms-of-service-copy",
+            "text": "Policy content is being prepared. For questions, contact info@insideedgehockey.com.",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "account-deletion-policy",
+    "title": "Account Deletion Policy",
+    "description": "Account Deletion Policy",
+    "puck_data": {
+      "root": {
+        "props": {}
+      },
+      "content": [
+        {
+          "type": "Heading",
+          "props": {
+            "id": "account-deletion-policy-title",
+            "text": "Account Deletion Policy",
+            "level": "h1",
+            "align": "left"
+          }
+        },
+        {
+          "type": "Text",
+          "props": {
+            "id": "account-deletion-policy-copy",
+            "text": "Policy content is being prepared. For questions, contact info@insideedgehockey.com.",
+            "align": "left"
+          }
+        }
+      ]
+    }
+  }
+]

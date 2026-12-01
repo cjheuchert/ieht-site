@@ -55,3 +55,5 @@
   .portal-player-card { break-inside: avoid; }
   .portal-player-card > .btn { display: none; }
 }
+.portal-auth-qr{padding:var(--space-3);background:var(--color-surface);border-radius:var(--radius-panel);max-width:100%;height:auto}
+.portal-auth-key{display:block;overflow-wrap:anywhere;user-select:all;padding:var(--space-2) 0}
